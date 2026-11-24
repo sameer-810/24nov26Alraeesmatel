@@ -89,16 +89,16 @@ export default function ProductPage({ params }) {
                 </Link>
                 <ChevronRight aria-hidden="true" className="h-4 w-4" />
               </li>
-              <li aria-current="page" className="text-white">
+              <li aria-current="page" className="text-gold-light">
                 {product.name}
               </li>
             </ol>
           </nav>
-          <p className="mt-8 font-display text-xs font-semibold uppercase tracking-[0.25em] text-brand-red">
+          <p className="mt-8 font-display text-xs font-semibold uppercase tracking-[0.25em] text-gold-light">
             {product.category}
           </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">
-            <span className="text-metal">{product.name}</span>
+          <h1 className="mt-3 max-w-3xl font-luxe text-4xl font-bold leading-tight tracking-wide sm:text-5xl">
+            <span className="text-luxe animate-shimmer">{product.name}</span>
           </h1>
         </div>
       </section>
@@ -110,11 +110,11 @@ export default function ProductPage({ params }) {
           </div>
 
           <div className="flex flex-col">
-            <p className="text-lg leading-relaxed text-neutral-700">{product.description}</p>
+            <p className="text-lg leading-relaxed text-slate-700">{product.description}</p>
             <ul className="mt-8 space-y-3">
               {POINTS.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-neutral-700">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-deep text-white">
+                <li key={point} className="flex items-start gap-3 text-slate-700">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-sheen text-navy">
                     <Check aria-hidden="true" className="h-3.5 w-3.5" />
                   </span>
                   {point}
@@ -122,15 +122,15 @@ export default function ProductPage({ params }) {
               ))}
             </ul>
 
-            <div className="border-metal mt-10 rounded-2xl p-6 shadow-[0_18px_40px_-24px_rgba(11,61,145,0.55)]">
-              <p className="font-display text-lg font-semibold text-brand-deep">Interested in {product.name}?</p>
+            <div className="mt-10 rounded-2xl bg-white p-6 shadow-card ring-1 ring-gold/50">
+              <p className="font-luxe text-lg font-bold tracking-wide text-navy">Interested in {product.name}?</p>
               <p className="mt-1 text-sm text-neutral-600">
                 Send your sizes or drawings and we will reply with a design and a quotation.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   href={`/?product=${product.slug}#contact`}
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-red px-5 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-brand-deep"
+                  className="btn-gold px-5 py-3"
                 >
                   <Send aria-hidden="true" className="h-4 w-4" /> Request a Quote
                 </Link>
@@ -161,9 +161,9 @@ export default function ProductPage({ params }) {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-20" aria-labelledby="related-title">
+      <section className="bg-ivory py-14 sm:py-20" aria-labelledby="related-title">
         <div className="container-page">
-          <h2 id="related-title" className="text-2xl font-bold text-brand-deep sm:text-3xl">
+          <h2 id="related-title" className="font-luxe text-2xl font-bold tracking-wide text-navy sm:text-3xl">
             Related products
           </h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -171,7 +171,7 @@ export default function ProductPage({ params }) {
               <li key={item.slug}>
                 <Link
                   href={`/products/${item.slug}`}
-                  className="border-metal group flex h-full flex-col overflow-hidden rounded-3xl shadow-[0_18px_40px_-24px_rgba(11,61,145,0.55)] transition-shadow hover:shadow-glow"
+                  className="border-metal group flex h-full flex-col overflow-hidden rounded-3xl shadow-card transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-glow"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-white">
                     <Image
@@ -183,8 +183,8 @@ export default function ProductPage({ params }) {
                     />
                   </div>
                   <div className="border-t border-neutral-200 p-5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-red">{item.category}</p>
-                    <h3 className="mt-1 font-display font-semibold text-brand-deep">{item.name}</h3>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-gold-deep">{item.category}</p>
+                    <h3 className="mt-1 font-display font-semibold text-navy">{item.name}</h3>
                   </div>
                 </Link>
               </li>

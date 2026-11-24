@@ -170,7 +170,7 @@ function KitchenModel({ animate }) {
       {[0.45, 0.7, 0.95, 1.2].map((x) => (
         <mesh key={x} position={[x, 0.84, 0.415]} rotation-x={Math.PI / 2}>
           <cylinderGeometry args={[0.028, 0.028, 0.04, 20]} />
-          <meshStandardMaterial color="#D21F26" metalness={0.2} roughness={0.35} />
+          <meshStandardMaterial color="#D4AF37" metalness={0.9} roughness={0.25} />
         </mesh>
       ))}
 
@@ -214,8 +214,8 @@ function StudioLighting() {
   return (
     <Environment resolution={256} frames={1}>
       <Lightformer form="rect" intensity={4} position={[0, 5, -4]} scale={[10, 3, 1]} />
-      <Lightformer form="rect" intensity={3} color="#4aa8ec" position={[-5, 1.5, 0]} rotation-y={Math.PI / 2} scale={[10, 2.5, 1]} />
-      <Lightformer form="rect" intensity={1.2} color="#ff6b70" position={[5, 1, 0]} rotation-y={-Math.PI / 2} scale={[10, 2, 1]} />
+      <Lightformer form="rect" intensity={3} color="#1A6BFF" position={[-5, 1.5, 0]} rotation-y={Math.PI / 2} scale={[10, 2.5, 1]} />
+      <Lightformer form="rect" intensity={1.4} color="#E8C766" position={[5, 1, 0]} rotation-y={-Math.PI / 2} scale={[10, 2, 1]} />
       <Lightformer form="rect" intensity={2.5} position={[4, 3, 3]} rotation-y={-Math.PI / 4} scale={[6, 3, 1]} />
       <Lightformer form="ring" intensity={2.5} position={[0, 2.5, 5]} scale={3.5} />
       <Lightformer form="rect" intensity={1.5} position={[0, -4, 0]} rotation-x={-Math.PI / 2} scale={[10, 10, 1]} />

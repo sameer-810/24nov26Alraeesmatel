@@ -45,7 +45,7 @@ export default function ProductModal({ product, onClose }) {
           exit={{ opacity: 0 }}
           onClick={onClose}
           data-lenis-prevent
-          className="fixed inset-0 z-[60] flex items-end justify-center overflow-y-auto bg-brand-dark/70 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[60] flex items-end justify-center overflow-y-auto bg-navy/80 p-0 backdrop-blur-sm sm:items-center sm:p-6"
         >
           <motion.div
             role="dialog"
@@ -63,7 +63,7 @@ export default function ProductModal({ product, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-neutral-100 text-brand-dark transition-colors hover:bg-brand-red hover:text-white"
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-navy transition-colors hover:bg-gold hover:text-navy"
             >
               <X aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -71,8 +71,8 @@ export default function ProductModal({ product, onClose }) {
             <ProductGallery key={product.slug} product={product} />
 
             <div className="flex flex-col">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-red">{product.category}</p>
-              <h3 id="product-modal-title" className="mt-2 pr-10 text-2xl font-bold text-brand-deep sm:text-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">{product.category}</p>
+              <h3 id="product-modal-title" className="mt-2 pr-10 font-luxe text-2xl font-bold tracking-wide text-navy sm:text-3xl">
                 {product.name}
               </h3>
               <p className="mt-4 leading-relaxed text-neutral-600">{product.description}</p>
@@ -81,7 +81,7 @@ export default function ProductModal({ product, onClose }) {
               </p>
               <Link
                 href={`/products/${product.slug}`}
-                className="mt-4 inline-flex items-center gap-1 font-display text-sm font-semibold text-brand-blue hover:text-brand-deep"
+                className="mt-4 inline-flex items-center gap-1 font-display text-sm font-semibold text-brand-blue hover:text-gold-deep"
               >
                 Open product page <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </Link>
@@ -89,13 +89,13 @@ export default function ProductModal({ product, onClose }) {
                 <button
                   type="button"
                   onClick={requestQuote}
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-red px-5 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-brand-deep"
+                  className="btn-gold px-5 py-3"
                 >
                   <Send aria-hidden="true" className="h-4 w-4" /> Request a Quote
                 </button>
                 <a
                   href={phoneHref(company.phones[1])}
-                  className="inline-flex items-center gap-2 rounded-full border border-brand-deep/20 px-5 py-3 font-display text-sm font-semibold text-brand-deep transition-colors hover:border-brand-deep"
+                  className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-5 py-3 font-display text-sm font-semibold text-navy transition-colors hover:border-gold"
                 >
                   <Phone aria-hidden="true" className="h-4 w-4" /> {company.phones[1]}
                 </a>

@@ -9,11 +9,12 @@ export default function Gallery() {
   const [featured, ...rest] = galleryItems;
 
   return (
-    <section id="gallery" className="bg-brushed relative overflow-hidden py-20 sm:py-28">
+    <section id="gallery" className="relative overflow-hidden bg-ivory py-20 sm:py-28">
       <div className="container-page">
         <SectionHeading
           eyebrow="Our work"
           title="From blueprint to delivered"
+          highlight="delivered"
           intro="Drag the handle across each project to switch between the blueprint view and the finished stainless steel work."
         />
 
@@ -29,9 +30,9 @@ export default function Gallery() {
               src={featured.src}
               title={featured.title}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="aspect-[991/607] rounded-3xl border-4 border-white shadow-deep lg:aspect-auto lg:h-full lg:min-h-[420px]"
+              className="aspect-[991/607] rounded-3xl border-4 border-white shadow-deep ring-1 ring-gold/40 lg:aspect-auto lg:h-full lg:min-h-[420px]"
             />
-            <figcaption className="mt-3 font-display text-sm font-semibold text-brand-deep">{featured.title}</figcaption>
+            <figcaption className="mt-3 font-display text-sm font-semibold tracking-wide text-navy">{featured.title}</figcaption>
           </motion.figure>
 
           {rest.map((item, index) => (
@@ -46,9 +47,9 @@ export default function Gallery() {
                 src={item.src}
                 title={item.title}
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                className="aspect-[5/4] rounded-2xl border-4 border-white shadow-deep"
+                className="aspect-[5/4] rounded-2xl border-4 border-white shadow-card ring-1 ring-gold/30 transition-shadow duration-500 hover:shadow-glow"
               />
-              <figcaption className="mt-3 font-display text-sm font-semibold text-brand-deep">{item.title}</figcaption>
+              <figcaption className="mt-3 font-display text-sm font-semibold tracking-wide text-navy">{item.title}</figcaption>
             </motion.figure>
           ))}
         </div>

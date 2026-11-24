@@ -5,13 +5,13 @@ import SectionHeading from './ui/SectionHeading';
 
 function InfoCard({ icon: Icon, title, children }) {
   return (
-    <div className="border-metal flex gap-4 rounded-2xl p-5 shadow-[0_12px_30px_-20px_rgba(11,61,145,0.6)]">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-deep text-white">
+    <div className="border-metal-dark flex gap-4 rounded-2xl p-5 shadow-deep transition-shadow duration-500 hover:shadow-glow">
+      <span className="icon-gold h-11 w-11 shrink-0">
         <Icon aria-hidden="true" className="h-5 w-5" />
       </span>
       <div className="min-w-0 text-sm">
-        <p className="font-display font-semibold text-brand-deep">{title}</p>
-        <div className="mt-1 space-y-0.5 text-neutral-600">{children}</div>
+        <p className="font-display font-semibold tracking-wide text-white">{title}</p>
+        <div className="mt-1 space-y-0.5 text-brand-steel">{children}</div>
       </div>
     </div>
   );
@@ -19,12 +19,14 @@ function InfoCard({ icon: Icon, title, children }) {
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-brushed relative overflow-hidden py-20 sm:py-28">
-      <div aria-hidden="true" className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-brand-blue/10 blur-3xl" />
+    <section id="contact" className="bg-brushed-dark relative overflow-hidden py-20 text-white sm:py-28">
+      <div aria-hidden="true" className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
       <div className="container-page relative">
         <SectionHeading
+          tone="dark"
           eyebrow="Contact"
           title="Let's build your kitchen"
+          highlight="your kitchen"
           intro="Send us your drawings, photos or measurements and we will come back with a design and a quotation. Or visit the workshop in Ras Al Khor."
         />
 
@@ -36,7 +38,7 @@ export default function Contact() {
             <InfoCard icon={Phone} title="Phone">
               {company.phones.map((phone) => (
                 <p key={phone}>
-                  <a href={phoneHref(phone)} className="hover:text-brand-red">
+                  <a href={phoneHref(phone)} className="hover:text-gold-light">
                     {phone}
                   </a>
                 </p>
@@ -45,14 +47,14 @@ export default function Contact() {
             <InfoCard icon={Mail} title="Email">
               {company.emails.map((email) => (
                 <p key={email} className="truncate">
-                  <a href={`mailto:${email}`} className="hover:text-brand-red">
+                  <a href={`mailto:${email}`} className="hover:text-gold-light">
                     {email}
                   </a>
                 </p>
               ))}
             </InfoCard>
 
-            <div className="relative min-h-[260px] flex-1 overflow-hidden rounded-2xl border-4 border-white shadow-deep">
+            <div className="relative min-h-[260px] flex-1 overflow-hidden rounded-2xl border border-gold/40 shadow-deep">
               <iframe
                 title={`Map showing ${company.name} in Ras Al Khor, Dubai`}
                 src={company.mapEmbedUrl}
@@ -64,14 +66,15 @@ export default function Contact() {
                 href={company.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-brand-deep px-4 py-2 font-display text-xs font-semibold text-white shadow-lg transition-colors hover:bg-brand-red"
+                className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-gold-sheen px-4 py-2 font-display text-xs font-semibold text-navy shadow-lg transition-shadow hover:shadow-glow"
               >
                 <Navigation aria-hidden="true" className="h-3.5 w-3.5" /> Get directions
               </a>
             </div>
           </div>
 
-          <div className="border-metal relative rounded-3xl p-6 shadow-deep sm:p-10">
+          <div className="relative rounded-3xl bg-white p-6 text-navy shadow-deep ring-1 ring-gold/50 sm:p-10">
+            <span aria-hidden="true" className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
             <ContactForm />
           </div>
         </div>

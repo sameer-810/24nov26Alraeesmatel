@@ -21,7 +21,7 @@
   }
 
   body {
-    @apply bg-white font-sans text-brand-dark antialiased;
+    @apply bg-ivory font-sans text-navy antialiased;
   }
 
   h1,
@@ -32,11 +32,11 @@
   }
 
   ::selection {
-    @apply bg-brand-blue text-white;
+    @apply bg-gold text-navy;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-brand-blue;
+    @apply outline outline-2 outline-offset-2 outline-gold;
   }
 
   section[id] {
@@ -49,8 +49,41 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full bg-brand-red px-6 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-brand-deep;
+  /* Buttons: gold gradient primary and glass secondary, both with a shine sweep on hover */
+  .btn-gold,
+  .btn-glass {
+    @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-6 py-3 font-display text-sm font-semibold tracking-wide transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5;
+  }
+
+  .btn-gold {
+    @apply text-navy;
+    background-image: linear-gradient(135deg, #d4af37 0%, #f5d67b 50%, #c9a227 100%);
+    box-shadow: 0 12px 30px -12px rgba(212, 175, 55, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  .btn-gold:hover {
+    box-shadow: 0 18px 44px -10px rgba(212, 175, 55, 0.9), 0 0 0 1px rgba(245, 214, 123, 0.8);
+  }
+
+  .btn-glass {
+    @apply border border-brand-bright/60 bg-white/10 text-white backdrop-blur-md hover:border-gold-light;
+    box-shadow: 0 12px 30px -14px rgba(26, 107, 255, 0.7);
+  }
+
+  .btn-gold::after,
+  .btn-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translateX(-120%) skewX(-20deg);
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-gold:hover::after,
+  .btn-glass:hover::after {
+    transform: translateX(120%) skewX(-20deg);
   }
 
   /* Polished steel text */
@@ -71,45 +104,64 @@
     color: transparent;
   }
 
-  .text-metal-blue {
-    background-image: linear-gradient(100deg, #0b3d91 0%, #0072bc 35%, #5fb4ea 50%, #0072bc 65%, #0b3d91 100%);
+  /* Champagne gold text, animate with `animate-shimmer` */
+  .text-gold {
+    background-image: linear-gradient(100deg, #c9a227 0%, #f5d67b 25%, #d4af37 45%, #fff3c4 55%, #d4af37 70%, #c9a227 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Brushed stainless steel surfaces */
+  /* White -> silver -> gold, for the hero headline */
+  .text-luxe {
+    background-image: linear-gradient(100deg, #ffffff 0%, #e8ebef 30%, #c0c5ce 50%, #e8c766 75%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Section surfaces */
   .bg-brushed {
-    background-color: #e9ecef;
-    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 7px),
-      linear-gradient(180deg, #f6f7f9 0%, #dfe3e8 100%);
+    background-color: #e8ebef;
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 3px),
+      linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(203, 213, 225, 0.75), rgba(148, 163, 184, 0.45), rgba(226, 232, 240, 0.9)),
+      linear-gradient(180deg, #f5f7fa 0%, #e2e8f0 100%);
   }
 
   .bg-brushed-dark {
-    background-color: #121212;
-    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
-      radial-gradient(ellipse at 20% 0%, rgba(0, 114, 188, 0.35), transparent 55%),
-      radial-gradient(ellipse at 90% 100%, rgba(210, 31, 38, 0.18), transparent 50%),
-      linear-gradient(180deg, #0f1a2e 0%, #121212 100%);
+    background-color: #050d1f;
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+      radial-gradient(ellipse at 15% 0%, rgba(15, 76, 200, 0.28), transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(212, 175, 55, 0.12), transparent 50%),
+      linear-gradient(180deg, #0a1a3a 0%, #050d1f 100%);
   }
 
   .glass {
-    @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+    @apply border border-white/15 bg-white/[0.07] backdrop-blur-xl;
   }
 
-  /* Metallic gradient borders (light and dark card fills) */
+  /* Light cards: white fill, chrome edge */
   .border-metal {
     border: 1px solid transparent;
     background: linear-gradient(#ffffff, #ffffff) padding-box,
-      linear-gradient(135deg, #ffffff, #9aa1ab 30%, #f2f4f7 50%, #8e959f 75%, #ffffff) border-box;
+      linear-gradient(135deg, #f8fafc, #cbd5e1 30%, #f5f7fa 50%, #94a3b8 75%, #e2e8f0) border-box;
   }
 
+  /* Dark glass cards: navy fill, champagne/steel edge */
   .border-metal-dark {
     border: 1px solid transparent;
-    background: linear-gradient(135deg, rgba(11, 61, 145, 0.85), rgba(18, 18, 18, 0.9)) padding-box,
-      linear-gradient(135deg, #ffffff, #6b7280 30%, #e5e7eb 50%, #4b5563 75%, #ffffff) border-box;
+    background: linear-gradient(135deg, rgba(11, 42, 91, 0.55), rgba(5, 13, 31, 0.85)) padding-box,
+      linear-gradient(135deg, rgba(232, 199, 102, 0.7), rgba(255, 255, 255, 0.12) 35%, rgba(192, 197, 206, 0.35) 60%, rgba(201, 162, 39, 0.6)) border-box;
+    backdrop-filter: blur(14px);
+  }
+
+  /* Gold circle for icons on dark sections */
+  .icon-gold {
+    @apply flex items-center justify-center rounded-full text-gold-light ring-1 ring-gold/50;
+    background: radial-gradient(circle at 30% 25%, rgba(232, 199, 102, 0.25), rgba(5, 13, 31, 0.6) 70%);
+    box-shadow: 0 0 24px -6px rgba(212, 175, 55, 0.55);
   }
 
   .hex {
@@ -133,5 +185,10 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .btn-gold::after,
+  .btn-glass::after {
+    display: none;
   }
 }

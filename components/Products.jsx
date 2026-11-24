@@ -32,13 +32,14 @@ export default function Products() {
   );
 
   return (
-    <section id="products" className="relative overflow-hidden bg-white py-20 sm:py-28">
-      <div aria-hidden="true" className="absolute -right-40 top-20 h-96 w-96 rounded-full bg-brand-blue/10 blur-3xl" />
+    <section id="products" className="bg-brushed relative overflow-hidden py-20 sm:py-28">
+      <div aria-hidden="true" className="absolute -right-40 top-20 h-96 w-96 rounded-full bg-gold/15 blur-3xl" />
       <div className="container-page relative">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Products"
             title={`${products.length} custom fabricated product ranges`}
+            highlight="custom fabricated"
             intro="Every item is made to order in our Dubai workshop. Pick a category, then open a product to see all its photos."
           />
         </div>
@@ -54,19 +55,19 @@ export default function Products() {
                   aria-pressed={selected}
                   onClick={() => setFilter(category)}
                   className={`relative whitespace-nowrap rounded-full px-4 py-2 font-display text-sm font-medium transition-colors ${
-                    selected ? 'text-white' : 'bg-neutral-100 text-brand-deep hover:bg-neutral-200'
+                    selected ? 'text-navy' : 'bg-white/80 text-navy ring-1 ring-slate-300 hover:ring-gold'
                   }`}
                 >
                   {selected && (
                     <motion.span
                       layoutId="product-filter"
-                      className="absolute inset-0 rounded-full bg-brand-deep shadow-glow"
+                      className="absolute inset-0 rounded-full bg-gold-sheen shadow-glow"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
                   <span className="relative">
                     {category}
-                    <span className={`ml-1.5 text-xs ${selected ? 'text-white/70' : 'text-neutral-400'}`}>
+                    <span className={`ml-1.5 text-xs ${selected ? 'text-navy/70' : 'text-slate-400'}`}>
                       {category === ALL ? products.length : counts[category]}
                     </span>
                   </span>
@@ -97,8 +98,12 @@ export default function Products() {
                     type="button"
                     onClick={() => setActive(product)}
                     aria-label={`View ${product.name}`}
-                    className="border-metal flex h-full w-full flex-col overflow-hidden rounded-3xl text-left shadow-[0_18px_40px_-24px_rgba(11,61,145,0.55)] transition-shadow duration-300 hover:shadow-glow"
+                    className="border-metal relative flex h-full w-full flex-col overflow-hidden rounded-3xl text-left shadow-card transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 hover:shadow-glow"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 z-10 h-1 origin-left scale-x-0 bg-gold-sheen transition-transform duration-500 group-hover:scale-x-100"
+                    />
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
                       <SafeImage
                         src={product.image}
@@ -107,20 +112,20 @@ export default function Products() {
                         sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
                         className="object-contain p-5 transition-transform duration-700 ease-out group-hover:scale-110"
                       />
-                      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-red shadow-sm">
+                      <span className="absolute left-3 top-3 rounded-full bg-gold-sheen px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-navy shadow-sm">
                         {product.category}
                       </span>
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-brand-dark/80 px-2.5 py-1 text-[11px] font-medium text-white">
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-navy/85 px-2.5 py-1 text-[11px] font-medium text-white">
                         <Images aria-hidden="true" className="h-3.5 w-3.5" />
                         {product.gallery.length}
                       </span>
                     </div>
-                    <div className="flex flex-1 items-start justify-between gap-3 border-t border-neutral-200 p-5 [transform:translateZ(30px)]">
+                    <div className="flex flex-1 items-start justify-between gap-3 border-t border-slate-200 p-5 [transform:translateZ(30px)]">
                       <div>
-                        <h3 className="font-display text-base font-semibold leading-snug text-brand-deep">{product.name}</h3>
-                        <p className="mt-1.5 line-clamp-2 text-sm text-neutral-600">{product.description}</p>
+                        <h3 className="font-display text-base font-semibold leading-snug tracking-wide text-navy">{product.name}</h3>
+                        <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">{product.description}</p>
                       </div>
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-brand-deep transition-colors group-hover:bg-brand-red group-hover:text-white">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-navy transition-colors group-hover:bg-gold group-hover:text-navy">
                         <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                       </span>
                     </div>

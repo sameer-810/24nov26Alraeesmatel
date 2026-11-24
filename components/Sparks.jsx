@@ -84,8 +84,8 @@ export default function Sparks({ className = '' }) {
 
       const { x: ex, y: ey } = emitter();
       const glow = ctx.createRadialGradient(ex, ey, 0, ex, ey, 70);
-      glow.addColorStop(0, `rgba(255, 200, 120, ${0.25 + Math.random() * 0.2})`);
-      glow.addColorStop(1, 'rgba(255, 120, 40, 0)');
+      glow.addColorStop(0, `rgba(245, 214, 123, ${0.22 + Math.random() * 0.18})`);
+      glow.addColorStop(1, 'rgba(212, 175, 55, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(ex - 70, ey - 70, 140, 140);
 
@@ -103,7 +103,7 @@ export default function Sparks({ className = '' }) {
         s.x += s.vx * dt;
         s.y += s.vy * dt;
         const fade = 1 - s.life / s.ttl;
-        ctx.strokeStyle = `rgba(255, ${Math.round(150 + 90 * fade)}, ${Math.round(60 * fade)}, ${fade})`;
+        ctx.strokeStyle = `rgba(${Math.round(212 + 43 * fade)}, ${Math.round(175 + 60 * fade)}, ${Math.round(55 + 120 * fade)}, ${fade})`;
         ctx.lineWidth = 1.4 * fade + 0.3;
         ctx.beginPath();
         ctx.moveTo(s.px - s.vx * dt * 1.5, s.py - s.vy * dt * 1.5);
@@ -119,7 +119,7 @@ export default function Sparks({ className = '' }) {
           e.y = height + 10;
           e.x = Math.random() * width;
         }
-        ctx.fillStyle = `rgba(255, 170, 90, ${e.a})`;
+        ctx.fillStyle = `rgba(232, 199, 102, ${e.a})`;
         ctx.beginPath();
         ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
         ctx.fill();

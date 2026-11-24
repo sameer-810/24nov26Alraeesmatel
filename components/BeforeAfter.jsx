@@ -25,15 +25,15 @@ export default function BeforeAfter({ src, title, sizes, className = '' }) {
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0" style={{ left: `${position}%` }}>
         <div className="absolute inset-y-0 -left-px w-0.5 bg-white shadow-[0_0_12px_rgba(255,255,255,0.9)]" />
-        <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-brand-red text-white shadow-glow-red">
+        <div className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-gold-sheen text-navy shadow-glow">
           <MoveHorizontal className="h-5 w-5" />
         </div>
       </div>
 
-      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-brand-deep/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+      <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-navy/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur">
         Blueprint
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-deep backdrop-blur">
+      <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-navy backdrop-blur">
         Delivered
       </span>
 

@@ -1,6 +1,9 @@
 // Marketing copy for the home page sections. Icons are referenced by name and
 // mapped to Lucide components inside each section, so this file stays plain data.
 
+// Hero eyebrow badge. Owner to confirm the year: the stats below say 15+ years of experience.
+export const heroEyebrow = 'Made in Dubai • Since 2021';
+
 export const heroBadges = [
   { icon: 'MapPin', label: 'Made in Dubai' },
   { icon: 'Ruler', label: 'Custom Fabrication' },

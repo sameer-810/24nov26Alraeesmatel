@@ -39,7 +39,7 @@ export default function ProductGallery({ product, priority = false }) {
               aria-label={`Show photo ${i + 1}`}
               aria-current={i === index}
               className={`relative block aspect-square w-full overflow-hidden rounded-xl border-2 bg-white transition-colors ${
-                i === index ? 'border-brand-blue' : 'border-neutral-200 hover:border-brand-steel'
+                i === index ? 'border-gold' : 'border-slate-200 hover:border-gold-light'
               }`}
             >
               <SafeImage src={src} alt="" fill sizes="80px" className="object-contain p-1.5" />

@@ -28,10 +28,10 @@ export default function Testimonials() {
   const item = testimonials[index];
 
   return (
-    <section id="testimonials" className="relative overflow-hidden bg-white py-20 sm:py-28">
-      <div aria-hidden="true" className="absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-brand-red/10 blur-3xl" />
+    <section id="testimonials" className="relative overflow-hidden bg-ivory py-20 sm:py-28">
+      <div aria-hidden="true" className="absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-gold/15 blur-3xl" />
       <div className="container-page relative">
-        <SectionHeading align="center" eyebrow="Testimonials" title="What our clients say" />
+        <SectionHeading align="center" eyebrow="Testimonials" title="What our clients say" highlight="clients" />
         {testimonialsAreSamples && process.env.NODE_ENV !== 'production' && (
           <p className="mx-auto mt-3 max-w-md rounded-lg bg-amber-50 px-3 py-2 text-center text-xs text-amber-800">
             Development note: these are sample testimonials. Replace them in data/content.js with real client quotes.
@@ -45,8 +45,8 @@ export default function Testimonials() {
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <div className="border-metal relative min-h-[300px] overflow-hidden rounded-3xl p-8 shadow-deep sm:min-h-[260px] sm:p-12">
-            <Quote aria-hidden="true" className="absolute right-6 top-6 h-16 w-16 text-brand-blue/10" />
+          <div className="border-metal relative min-h-[300px] overflow-hidden rounded-3xl p-8 shadow-card ring-1 ring-gold/30 sm:min-h-[260px] sm:p-12">
+            <Quote aria-hidden="true" className="absolute right-6 top-6 h-16 w-16 text-gold/25" />
             <div aria-live={paused ? 'polite' : 'off'}>
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.figure
@@ -57,13 +57,13 @@ export default function Testimonials() {
                   exit={{ opacity: 0, x: direction * -60 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <blockquote className="pr-10 font-display text-xl sm:pr-14 font-medium leading-relaxed text-brand-dark sm:text-2xl">
+                  <blockquote className="pr-10 font-display text-xl sm:pr-14 font-medium leading-relaxed text-navy sm:text-2xl">
                     &ldquo;{item.quote}&rdquo;
                   </blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">
-                    <span className="h-px w-10 bg-brand-red" aria-hidden="true" />
+                    <span className="h-px w-10 bg-gold" aria-hidden="true" />
                     <span>
-                      <span className="block font-display font-semibold text-brand-deep">{item.author}</span>
+                      <span className="block font-display font-semibold text-navy">{item.author}</span>
                       <span className="text-sm text-neutral-500">{item.place}</span>
                     </span>
                   </figcaption>
@@ -85,7 +85,7 @@ export default function Testimonials() {
                 >
                   <span
                     className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      i === index ? 'w-8 bg-brand-red' : 'w-3 bg-neutral-300 hover:bg-neutral-400'
+                      i === index ? 'w-8 bg-gold' : 'w-3 bg-slate-300 hover:bg-slate-400'
                     }`}
                   />
                 </button>
@@ -101,7 +101,7 @@ export default function Testimonials() {
                   type="button"
                   onClick={() => go(step)}
                   aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 text-brand-deep transition-colors hover:border-brand-deep hover:bg-brand-deep hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 text-navy transition-colors hover:border-gold hover:bg-gold hover:text-navy"
                 >
                   <Icon aria-hidden="true" className="h-5 w-5" />
                 </button>

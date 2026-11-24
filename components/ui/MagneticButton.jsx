@@ -3,18 +3,14 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useSpring } from 'framer-motion';
 
-const VARIANTS = {
-  red: 'bg-brand-red text-white shadow-[0_12px_30px_-10px_rgba(210,31,38,0.8)] hover:shadow-[0_16px_40px_-8px_rgba(210,31,38,0.95)]',
-  steel:
-    'border-metal-dark text-white shadow-[0_12px_30px_-12px_rgba(0,114,188,0.7)] hover:shadow-[0_16px_40px_-8px_rgba(0,114,188,0.9)]',
-  blue: 'bg-brand-blue text-white shadow-[0_12px_30px_-10px_rgba(0,114,188,0.8)] hover:bg-brand-deep',
-};
+const VARIANTS = { gold: 'btn-gold', glass: 'btn-glass' };
 
 // A link or button that is pulled toward the mouse pointer and springs back on leave.
+// The magnetic pull lives on the wrapper so it never fights the button's CSS hover lift.
 export default function MagneticButton({
   href,
   children,
-  variant = 'red',
+  variant = 'gold',
   className = '',
   strength = 0.3,
   type = 'button',
@@ -36,19 +32,19 @@ export default function MagneticButton({
     y.set(0);
   };
 
-  const classes = `relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold transition-shadow duration-300 ${VARIANTS[variant]} ${className}`;
-  const shared = { ref, onPointerMove, onPointerLeave: reset, style: { x, y }, className: classes, ...rest };
+  const classes = `${VARIANTS[variant]} ${className}`;
 
-  if (href) {
-    return (
-      <motion.a href={href} {...shared}>
-        {children}
-      </motion.a>
-    );
-  }
   return (
-    <motion.button type={type} {...shared}>
-      {children}
-    </motion.button>
+    <motion.span ref={ref} onPointerMove={onPointerMove} onPointerLeave={reset} style={{ x, y }} className="inline-flex">
+      {href ? (
+        <a href={href} className={classes} {...rest}>
+          {children}
+        </a>
+      ) : (
+        <button type={type} className={classes} {...rest}>
+          {children}
+        </button>
+      )}
+    </motion.span>
   );
 }

@@ -1,4 +1,4 @@
-import { Inter, Poppins } from 'next/font/google';
+import { Inter, Playfair_Display, Poppins } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import FloatingActions from '@/components/FloatingActions';
 import Footer from '@/components/Footer';
@@ -12,6 +12,12 @@ const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-poppins',
+  display: 'swap',
+});
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-playfair',
   display: 'swap',
 });
 
@@ -61,7 +67,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#0072BC',
+  themeColor: '#050D1F',
   width: 'device-width',
   initialScale: 1,
 };
@@ -93,11 +99,11 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${inter.variable} ${poppins.variable} ${playfair.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-gold focus:text-navy focus:px-4 focus:py-2"
         >
           Skip to content
         </a>

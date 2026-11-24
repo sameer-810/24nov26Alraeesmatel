@@ -5,8 +5,9 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Phone } from 'lucide-react';
-import { heroBadges } from '@/data/content';
+import { heroBadges, heroEyebrow, stats } from '@/data/content';
 import { company, images } from '@/data/site';
+import Counter from './ui/Counter';
 import MagneticButton from './ui/MagneticButton';
 import Icon from './ui/Icon';
 import Sparks from './Sparks';
@@ -14,7 +15,7 @@ import Sparks from './Sparks';
 function SceneGlow() {
   return (
     <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
-      <div className="h-2/3 w-2/3 animate-pulse rounded-full bg-brand-blue/30 blur-3xl" />
+      <div className="h-2/3 w-2/3 animate-pulse rounded-full bg-brand-blue/25 blur-3xl" />
     </div>
   );
 }
@@ -44,7 +45,11 @@ class SceneBoundary extends Component {
   }
 }
 
-const HEADLINE = ['Perfection', 'To', 'Durability'];
+const HEADLINE = [
+  { word: 'Perfection', className: 'text-luxe' },
+  { word: 'To', className: 'text-metal' },
+  { word: 'Durability', className: 'text-gold' },
+];
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function Hero3D() {
@@ -59,34 +64,34 @@ export default function Hero3D() {
     <section
       id="top"
       ref={section}
-      className="bg-brushed-dark relative isolate flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 text-white lg:pb-10"
+      className="bg-brushed-dark relative isolate flex min-h-[100svh] items-center overflow-hidden pb-10 pt-28 text-white"
     >
       <Sparks className="absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-brand-dark to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy to-transparent" />
 
-      <div className="container-page grid items-center gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4">
+      <div className="container-page">
+      <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4">
         <motion.div style={reduceMotion ? undefined : { y: textY, opacity: fade }}>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-display text-xs font-medium uppercase tracking-[0.2em] text-brand-steel"
+            className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.3em] text-gold-light shadow-[0_0_24px_-6px_rgba(212,175,55,0.6)] backdrop-blur"
           >
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-red shadow-[0_0_10px_2px_rgba(210,31,38,0.8)]" />
-            <span className="sm:hidden">{company.shortName} Metal &middot; Dubai</span>
-            <span className="hidden sm:inline">{company.name}</span>
+            <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold shadow-[0_0_10px_2px_rgba(212,175,55,0.8)]" />
+            {heroEyebrow}
           </motion.p>
 
-          <h1 className="mt-6 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl xl:text-7xl">
-            <span className="sr-only">{HEADLINE.join(' ')}</span>
+          <h1 className="mt-6 font-luxe text-5xl font-bold uppercase leading-[1] tracking-wide sm:text-6xl xl:text-7xl">
+            <span className="sr-only">{HEADLINE.map((item) => item.word).join(' ')}</span>
             <span aria-hidden="true" className="flex flex-wrap gap-x-4">
-              {HEADLINE.map((word, index) => (
+              {HEADLINE.map(({ word, className }, index) => (
                 <span key={word} className="overflow-hidden pb-2">
                   <motion.span
                     initial={{ y: '110%', rotate: 4 }}
                     animate={{ y: 0, rotate: 0 }}
-                    transition={{ duration: 0.9, delay: 0.15 + index * 0.16, ease: EASE }}
-                    className={`inline-block animate-shine ${word === 'Durability' ? 'text-metal-blue' : 'text-metal'}`}
+                    transition={{ duration: 1.1, delay: 0.15 + index * 0.18, ease: EASE }}
+                    className={`inline-block animate-shimmer ${className}`}
                   >
                     {word}
                   </motion.span>
@@ -94,6 +99,7 @@ export default function Hero3D() {
               ))}
             </span>
           </h1>
+          <p className="sr-only">{company.name}</p>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -110,10 +116,10 @@ export default function Hero3D() {
             transition={{ duration: 0.8, delay: 0.9, ease: EASE }}
             className="mt-9 flex flex-wrap gap-4"
           >
-            <MagneticButton href="#products" variant="red">
+            <MagneticButton href="#products" variant="gold">
               Explore Products <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </MagneticButton>
-            <MagneticButton href={`tel:${company.phones[1].replace(/\s/g, '')}`} variant="steel">
+            <MagneticButton href={`tel:${company.phones[1].replace(/\s/g, '')}`} variant="glass">
               <Phone aria-hidden="true" className="h-4 w-4" /> Get a Free Quote
             </MagneticButton>
           </motion.div>
@@ -126,7 +132,8 @@ export default function Hero3D() {
           transition={{ duration: 1.2, delay: 0.3, ease: EASE }}
           className="relative h-[360px] sm:h-[460px] lg:h-[620px]"
         >
-          <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-brand-blue/25 blur-3xl" />
+          <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-brand-blue/20 blur-3xl" />
+          <div aria-hidden="true" className="absolute inset-[30%] rounded-full bg-gold/10 blur-3xl" />
           <SceneBoundary>
             <KitchenScene animate={!reduceMotion} />
           </SceneBoundary>
@@ -145,7 +152,7 @@ export default function Hero3D() {
                 index === 0 ? 'left-0 top-[8%] sm:left-2' : 'bottom-[10%] right-0 sm:right-2'
               }`}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-red/90 text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-sheen text-navy">
                 <Icon name={badge.icon} className="h-5 w-5" />
               </span>
               <span className="font-display text-sm font-semibold">{badge.label}</span>
@@ -154,18 +161,22 @@ export default function Hero3D() {
         </motion.div>
       </div>
 
-      <a
-        href="#about"
-        aria-label="Scroll to About"
-        className="absolute bottom-6 left-1/2 hidden h-10 w-6 -translate-x-1/2 justify-center rounded-full border border-white/30 pt-2 lg:flex"
+      <motion.dl
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 1.3, ease: EASE }}
+        className="glass mt-8 grid grid-cols-2 divide-white/10 overflow-hidden rounded-2xl shadow-deep sm:grid-cols-4 sm:divide-x"
       >
-        <motion.span
-          aria-hidden="true"
-          animate={reduceMotion ? undefined : { y: [0, 12, 0], opacity: [1, 0.2, 1] }}
-          transition={{ duration: 1.8, repeat: Infinity }}
-          className="h-2 w-1 rounded-full bg-white"
-        />
-      </a>
+        {stats.map((stat) => (
+          <div key={stat.label} className="flex flex-col-reverse px-4 py-4 text-center sm:py-5">
+            <dt className="mt-1 text-[11px] font-medium uppercase tracking-[0.2em] text-brand-steel">{stat.label}</dt>
+            <dd className="text-gold font-luxe text-2xl font-bold sm:text-3xl">
+              <Counter value={stat.value} suffix={stat.suffix} />
+            </dd>
+          </div>
+        ))}
+      </motion.dl>
+      </div>
     </section>
   );
 }

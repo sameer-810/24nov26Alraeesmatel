@@ -12,13 +12,13 @@ gsap.registerPlugin(ScrollTrigger);
 function Hex({ machine, style }) {
   return (
     <li data-hex style={style}>
-      <div className="group relative [filter:drop-shadow(0_18px_22px_rgba(2,6,23,0.45))] transition-[transform,filter] duration-300 hover:-translate-y-2 hover:[filter:drop-shadow(0_0_26px_rgba(0,114,188,0.85))]">
-        <div className="hex aspect-[1/1.1547] w-full bg-[linear-gradient(135deg,#ffffff,#9aa1ab_30%,#f2f4f7_50%,#8e959f_75%,#ffffff)] p-[3px]">
+      <div className="group relative [filter:drop-shadow(0_18px_22px_rgba(2,6,23,0.45))] transition-[transform,filter] duration-300 hover:-translate-y-2 hover:[filter:drop-shadow(0_0_26px_rgba(212,175,55,0.75))]">
+        <div className="hex aspect-[1/1.1547] w-full bg-[linear-gradient(135deg,#F5D67B,#C9A227_30%,#F8FAFC_50%,#94A3B8_75%,#D4AF37)] p-[3px]">
           <div className="hex flex h-full w-full flex-col items-center justify-center bg-white px-[17%] text-center">
             <div className="relative h-[44%] w-full transition-transform duration-500 group-hover:scale-110">
               <Image src={machine.image} alt="" fill sizes="200px" className="object-contain" />
             </div>
-            <h3 className="mt-2 font-display text-[11px] font-semibold leading-tight text-brand-deep sm:text-sm">
+            <h3 className="mt-2 font-display text-[11px] font-semibold leading-tight text-navy sm:text-sm">
               {machine.name}
             </h3>
           </div>
@@ -61,13 +61,13 @@ export default function Machinery() {
     <section
       id="machinery"
       ref={root}
-      className="relative overflow-hidden bg-gradient-to-b from-brand-blue to-brand-deep py-20 text-white sm:py-28"
+      className="relative overflow-hidden bg-gradient-to-b from-navy via-navy-midnight to-navy py-20 text-white sm:py-28"
     >
       <div
         aria-hidden="true"
-        className="hex absolute -left-24 top-10 h-72 w-64 bg-white/5"
+        className="hex absolute -left-24 top-10 h-72 w-64 bg-gold/[0.06]"
       />
-      <div aria-hidden="true" className="hex absolute -right-16 bottom-0 h-96 w-80 bg-white/5" />
+      <div aria-hidden="true" className="hex absolute -right-16 bottom-0 h-96 w-80 bg-gold/[0.06]" />
 
       <div className="container-page relative">
         <SectionHeading
@@ -75,6 +75,7 @@ export default function Machinery() {
           align="center"
           eyebrow="Our machinery"
           title="An in-house factory with modern equipment"
+          highlight="in-house factory"
           intro="Laser cutting, shearing, bending, rolling and welding all happen in our own workshop, so quality and timing stay in our hands."
         />
 

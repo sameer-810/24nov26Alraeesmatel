@@ -32,7 +32,7 @@ export default function FloatingActions() {
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.6 }}
-            className="glass flex h-11 w-11 items-center justify-center rounded-full bg-brand-dark/70 text-white shadow-deep transition-colors hover:bg-brand-deep"
+            className="glass flex h-11 w-11 items-center justify-center rounded-full bg-navy/80 text-gold-light shadow-deep ring-1 ring-gold/40 transition-colors hover:bg-gold hover:text-navy"
           >
             <ArrowUp aria-hidden="true" className="h-5 w-5" />
           </motion.button>
@@ -43,9 +43,9 @@ export default function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
-        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-[0_12px_30px_-8px_rgba(16,185,129,0.8)] transition-transform hover:scale-105"
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-[0_12px_30px_-8px_rgba(16,185,129,0.8)] ring-2 ring-gold transition-transform hover:scale-105"
       >
-        <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-emerald-500/40 motion-reduce:hidden" />
+        <span aria-hidden="true" className="absolute -inset-1 animate-gold-ring rounded-full border-2 border-gold motion-reduce:hidden" />
         <MessageCircle aria-hidden="true" className="relative h-7 w-7" />
       </a>
     </div>

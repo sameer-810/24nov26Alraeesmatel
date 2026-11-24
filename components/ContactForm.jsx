@@ -11,14 +11,14 @@ export const PRODUCT_EVENT = 'enquiry:product';
 const FULL_PROJECT = 'Complete kitchen project';
 
 const inputClass = (invalid) =>
-  `w-full rounded-xl border bg-white px-4 py-3 text-sm text-brand-dark shadow-sm transition-colors placeholder:text-neutral-400 focus:outline-none focus:ring-2 ${
-    invalid ? 'border-brand-red focus:ring-brand-red/30' : 'border-neutral-300 focus:border-brand-blue focus:ring-brand-blue/25'
+  `w-full rounded-xl border bg-white px-4 py-3 text-sm text-navy shadow-sm transition-[border-color,box-shadow] duration-300 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+    invalid ? 'border-brand-red focus:ring-brand-red/30' : 'border-slate-300 focus:border-gold focus:ring-gold/30'
   }`;
 
 function Field({ id, label, optional, error, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block font-display text-sm font-medium text-brand-deep">
+      <label htmlFor={id} className="mb-1.5 block font-display text-sm font-medium tracking-wide text-navy">
         {label}
         {optional && <span className="ml-1 font-normal text-neutral-400">(optional)</span>}
       </label>
@@ -104,7 +104,7 @@ export default function ContactForm() {
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <CheckCircle2 aria-hidden="true" className="h-9 w-9" />
         </span>
-        <h3 className="mt-5 text-2xl font-bold text-brand-deep">Enquiry sent</h3>
+        <h3 className="mt-5 font-luxe text-2xl font-bold text-navy">Enquiry sent</h3>
         <p className="mt-2 max-w-sm text-neutral-600">{serverMessage}</p>
         <button
           type="button"
@@ -112,7 +112,7 @@ export default function ContactForm() {
             startedAt.current = Date.now();
             setStatus('idle');
           }}
-          className="mt-6 font-display text-sm font-semibold text-brand-blue hover:text-brand-deep"
+          className="mt-6 font-display text-sm font-semibold text-brand-blue hover:text-gold-deep"
         >
           Send another enquiry
         </button>
@@ -123,7 +123,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
       <div className="sm:col-span-2">
-        <h3 className="text-2xl font-bold text-brand-deep">Request a quotation</h3>
+        <h3 className="font-luxe text-2xl font-bold tracking-wide text-navy">Request a quotation</h3>
         <p className="mt-1 text-sm text-neutral-500">Tell us what you need. Fields marked optional can be left empty.</p>
       </div>
 
@@ -196,7 +196,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-3.5 font-display text-sm font-semibold text-white shadow-[0_12px_30px_-10px_rgba(210,31,38,0.8)] transition-colors hover:bg-brand-deep disabled:cursor-wait disabled:opacity-70"
+          className="btn-gold px-7 py-3.5 disabled:cursor-wait disabled:opacity-70"
         >
           {status === 'sending' ? (
             <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -209,7 +209,7 @@ export default function ContactForm() {
           href={whatsappHref()}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 px-6 py-3.5 font-display text-sm font-semibold text-brand-deep transition-colors hover:border-emerald-500 hover:text-emerald-700"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 px-6 py-3.5 font-display text-sm font-semibold text-navy transition-colors hover:border-emerald-500 hover:text-emerald-700"
         >
           <MessageCircle aria-hidden="true" className="h-4 w-4" /> WhatsApp instead
         </a>

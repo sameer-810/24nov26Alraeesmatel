@@ -20,7 +20,7 @@ const faqJsonLd = {
 function Item({ item, open, onToggle }) {
   const id = useId();
   return (
-    <li className={`rounded-2xl transition-colors duration-300 ${open ? 'border-metal shadow-deep' : 'bg-white/60'}`}>
+    <li className={`rounded-2xl transition-colors duration-300 ${open ? 'border-metal shadow-card ring-1 ring-gold/50' : 'bg-white/70 ring-1 ring-white/60 hover:ring-gold/40'}`}>
       <h3>
         <button
           type="button"
@@ -28,14 +28,14 @@ function Item({ item, open, onToggle }) {
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           id={`${id}-button`}
-          className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-display text-base font-semibold text-brand-deep sm:px-6 sm:text-lg"
+          className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-display text-base font-semibold tracking-wide text-navy sm:px-6 sm:text-lg"
         >
           {item.q}
           <motion.span
             animate={{ rotate: open ? 45 : 0 }}
             transition={{ duration: 0.25 }}
             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-              open ? 'bg-brand-red text-white' : 'bg-neutral-100 text-brand-deep'
+              open ? 'bg-gold-sheen text-navy shadow-glow' : 'bg-slate-100 text-navy'
             }`}
           >
             <Plus aria-hidden="true" className="h-4 w-4" />
@@ -54,7 +54,7 @@ function Item({ item, open, onToggle }) {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="px-5 pb-6 leading-relaxed text-neutral-600 sm:px-6">{item.a}</p>
+            <p className="px-5 pb-6 leading-relaxed text-slate-600 sm:px-6">{item.a}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -72,13 +72,14 @@ export default function FAQ() {
           <SectionHeading
             eyebrow="FAQ"
             title="Questions we are often asked"
+            highlight="often asked"
             intro="Can't find your answer? Call or email us and we will reply the same day."
           />
-          <div className="mt-6 flex flex-col gap-1 text-sm font-medium text-brand-deep">
-            <a href={`tel:${company.phones[0].replace(/\s/g, '')}`} className="hover:text-brand-red">
+          <div className="mt-6 flex flex-col gap-1 text-sm font-medium text-navy">
+            <a href={`tel:${company.phones[0].replace(/\s/g, '')}`} className="hover:text-gold-deep">
               {company.phones[0]}
             </a>
-            <a href={`mailto:${company.emails[1]}`} className="hover:text-brand-red">
+            <a href={`mailto:${company.emails[1]}`} className="hover:text-gold-deep">
               {company.emails[1]}
             </a>
           </div>

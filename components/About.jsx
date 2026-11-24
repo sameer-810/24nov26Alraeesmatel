@@ -18,12 +18,12 @@ export default function About() {
   const parallax = (value) => (reduceMotion ? undefined : { y: value });
 
   return (
-    <section id="about" ref={section} className="bg-brushed relative overflow-hidden py-20 sm:py-28">
+    <section id="about" ref={section} className="relative overflow-hidden bg-ivory py-20 sm:py-28">
       <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div className="relative mx-auto w-full max-w-xl pb-16 pr-6 sm:pb-24 sm:pr-16">
           <motion.div
             style={parallax(slow)}
-            className="relative aspect-[991/607] overflow-hidden rounded-3xl border-4 border-white shadow-deep"
+            className="relative aspect-[991/607] overflow-hidden rounded-3xl border-4 border-white shadow-deep ring-1 ring-gold/40"
           >
             <Image
               src={images.hero}
@@ -51,7 +51,7 @@ export default function About() {
           </motion.div>
           <div
             aria-hidden="true"
-            className="absolute -right-2 -top-6 -z-10 h-40 w-40 rounded-full bg-brand-blue/20 blur-2xl"
+            className="absolute -right-2 -top-6 -z-10 h-40 w-40 rounded-full bg-gold/20 blur-2xl"
           />
         </div>
 
@@ -59,22 +59,23 @@ export default function About() {
           <SectionHeading
             eyebrow="About us"
             title="Dubai's stainless steel workshop for kitchens and architecture"
+            highlight="Dubai's"
           />
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 space-y-4 text-base leading-relaxed text-neutral-700"
+            className="mt-6 space-y-4 text-base leading-relaxed text-slate-700"
           >
             <p>{about[0]}</p>
             <p>{about[3]}</p>
           </motion.div>
 
-          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-medium text-brand-deep sm:grid-cols-4">
+          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-medium text-navy sm:grid-cols-4">
             {industries.map((industry) => (
               <li key={industry} className="flex items-center gap-2">
-                <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-red" />
+                <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-deep" />
                 {industry}
               </li>
             ))}
@@ -88,12 +89,12 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="border-metal rounded-2xl p-4 text-center shadow-[0_12px_30px_-18px_rgba(11,61,145,0.6)]"
+                className="flex flex-col-reverse rounded-2xl bg-navy p-4 text-center shadow-card ring-1 ring-gold/30 transition-[box-shadow] duration-300 hover:shadow-glow"
               >
-                <dd className="text-metal-blue font-display text-3xl font-extrabold sm:text-4xl">
+                <dt className="mt-1 text-xs font-medium uppercase tracking-wider text-brand-steel">{stat.label}</dt>
+                <dd className="text-gold font-luxe text-3xl font-bold sm:text-4xl">
                   <Counter value={stat.value} suffix={stat.suffix} />
                 </dd>
-                <dt className="mt-1 text-xs font-medium uppercase tracking-wider text-neutral-500">{stat.label}</dt>
               </motion.div>
             ))}
           </dl>
