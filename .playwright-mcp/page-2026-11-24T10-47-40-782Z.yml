@@ -1,0 +1,376 @@
+- generic [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - link "AL RAEES Metal Utensils Manufacturing LLC home" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+        - img "AL RAEES Metal Utensils Manufacturing LLC" [ref=f2e6]
+      - navigation "Main" [ref=f2e7]:
+        - list [ref=f2e8]:
+          - listitem [ref=f2e9]:
+            - link "Home" [ref=f2e10] [cursor=pointer]:
+              - /url: /#top
+          - listitem [ref=f2e11]:
+            - link "About" [ref=f2e12] [cursor=pointer]:
+              - /url: /#about
+          - listitem [ref=f2e13]:
+            - link "Process" [ref=f2e14] [cursor=pointer]:
+              - /url: /#process
+          - listitem [ref=f2e15]:
+            - link "Products" [ref=f2e16] [cursor=pointer]:
+              - /url: /#products
+          - listitem [ref=f2e17]:
+            - link "Machinery" [ref=f2e18] [cursor=pointer]:
+              - /url: /#machinery
+          - listitem [ref=f2e19]:
+            - link "Gallery" [ref=f2e20] [cursor=pointer]:
+              - /url: /#gallery
+          - listitem [ref=f2e21]:
+            - link "FAQ" [ref=f2e22] [cursor=pointer]:
+              - /url: /#faq
+          - listitem [ref=f2e23]:
+            - link "Contact" [ref=f2e24] [cursor=pointer]:
+              - /url: /#contact
+      - link "Call +971 4 547 1982" [ref=f2e26] [cursor=pointer]:
+        - /url: tel:+97145471982
+        - generic [ref=f2e29]: Call Us
+  - main [ref=f2e30]:
+    - generic [ref=f2e31]:
+      - generic [ref=f2e33]:
+        - generic [ref=f2e34]:
+          - paragraph [ref=f2e35]: AL RAEES Metal Utensils Manufacturing LLC
+          - heading "Perfection To Durability" [level=1] [ref=f2e37]:
+            - generic [aria-hidden] [ref=f2e39]:
+              - generic [ref=f2e40]: Perfection
+              - generic [ref=f2e42]: To
+              - generic [ref=f2e44]: Durability
+          - paragraph [ref=f2e46]: Custom Stainless Steel Commercial Kitchens – Designed, Fabricated & Installed in Dubai
+          - generic [ref=f2e47]:
+            - link "Explore Products" [ref=f2e48] [cursor=pointer]:
+              - /url: "#products"
+            - link "Get a Free Quote" [ref=f2e51] [cursor=pointer]:
+              - /url: tel:+971505853835
+        - generic [ref=f2e54]:
+          - img "3D model of a stainless steel kitchen counter with sink, cooking range and exhaust hood" [ref=f2e960]
+          - generic [ref=f2e58]: Made in Dubai
+          - generic [ref=f2e64]: Custom Fabrication
+      - link "Scroll to About" [ref=f2e73] [cursor=pointer]:
+        - /url: "#about"
+    - region "Industries we serve" [ref=f2e75]:
+      - generic [ref=f2e77]:
+        - list [ref=f2e78]:
+          - listitem [ref=f2e79]:
+            - generic [ref=f2e80]: Hotels
+          - listitem [ref=f2e82]:
+            - generic [ref=f2e83]: Restaurants
+          - listitem [ref=f2e85]:
+            - generic [ref=f2e86]: Bakeries
+          - listitem [ref=f2e88]:
+            - generic [ref=f2e89]: Villas
+          - listitem [ref=f2e91]:
+            - generic [ref=f2e92]: Hospitals
+          - listitem [ref=f2e94]:
+            - generic [ref=f2e95]: Supermarkets
+          - listitem [ref=f2e97]:
+            - generic [ref=f2e98]: Construction
+          - listitem [ref=f2e100]:
+            - generic [ref=f2e101]: Architectural
+        - list [aria-hidden] [ref=f2e103]:
+          - listitem [ref=f2e104]:
+            - generic [ref=f2e105]: Hotels
+          - listitem [ref=f2e107]:
+            - generic [ref=f2e108]: Restaurants
+          - listitem [ref=f2e110]:
+            - generic [ref=f2e111]: Bakeries
+          - listitem [ref=f2e113]:
+            - generic [ref=f2e114]: Villas
+          - listitem [ref=f2e116]:
+            - generic [ref=f2e117]: Hospitals
+          - listitem [ref=f2e119]:
+            - generic [ref=f2e120]: Supermarkets
+          - listitem [ref=f2e122]:
+            - generic [ref=f2e123]: Construction
+          - listitem [ref=f2e125]:
+            - generic [ref=f2e126]: Architectural
+    - generic [ref=f2e129]:
+      - generic [ref=f2e130]:
+        - img "Stainless steel commercial kitchen with over shelves and cooking line" [ref=f2e132]
+        - img "Sheet metal being cut on a shearing machine in the AL RAEES workshop" [ref=f2e135]
+        - img "Stainless steel sheet being folded on a press brake" [ref=f2e138]
+      - generic [ref=f2e140]:
+        - generic [ref=f2e141]:
+          - paragraph [ref=f2e142]: About us
+          - heading "Dubai's stainless steel workshop for kitchens and architecture" [level=2] [ref=f2e144]
+        - generic [ref=f2e145]:
+          - paragraph [ref=f2e146]: AL RAEES Metal Manufacturing LLC is a Dubai based stainless steel and metal fabrication company that provides a broad spectrum of kitchen products to the restaurant and construction industry, located in Industrial Area No.1, Ras Al Khor, Dubai - UAE.
+          - paragraph [ref=f2e147]: Al Raees Metal offers contract services for designing, fabrication and installation of kitchens, staircase handrails, column cladding, architectural stainless steel and metal works, stainless steel and aluminum cladding, chiller manufacturing and maintenance. All products are designed and made to the same uncompromising high quality, both in terms of material used and workmanship.
+        - list [ref=f2e148]:
+          - listitem [ref=f2e149]: Hotels
+          - listitem [ref=f2e153]: Restaurant
+          - listitem [ref=f2e157]: Bakeries
+          - listitem [ref=f2e161]: Hospitality
+          - listitem [ref=f2e165]: Villas
+          - listitem [ref=f2e169]: Construction
+          - listitem [ref=f2e173]: Architectural
+          - listitem [ref=f2e177]: Supermarket
+        - generic [ref=f2e181]:
+          - generic [ref=f2e182]:
+            - definition [ref=f2e183]:
+              - generic [ref=f2e184]: 1,000+
+            - term [ref=f2e185]: Projects delivered
+          - generic [ref=f2e186]:
+            - definition [ref=f2e187]:
+              - generic [ref=f2e188]: 15+
+            - term [ref=f2e189]: Years of experience
+          - generic [ref=f2e190]:
+            - definition [ref=f2e191]: "21"
+            - term [ref=f2e192]: Product categories
+          - generic [ref=f2e193]:
+            - definition [ref=f2e194]:
+              - generic [ref=f2e195]: 24/7
+            - term [ref=f2e196]: Support
+    - generic [ref=f2e198]:
+      - generic [ref=f2e199]:
+        - paragraph [ref=f2e200]: How we work
+        - heading "From drawing to a working kitchen" [level=2] [ref=f2e202]
+        - paragraph [ref=f2e203]: One team takes your project through every stage, so nothing is lost between the designer, the workshop and the site.
+      - list [ref=f2e204]:
+        - listitem [ref=f2e207]:
+          - generic [aria-hidden] [ref=f2e208]: "1"
+          - article [ref=f2e209]:
+            - generic [aria-hidden] [ref=f2e219]: "01"
+            - heading "Design" [level=3] [ref=f2e220]
+            - paragraph [ref=f2e221]: We measure the site and draw the layout, workflow and every unit to fit your space and the way your team cooks.
+        - listitem [ref=f2e222]:
+          - generic [aria-hidden] [ref=f2e223]: "2"
+          - article [ref=f2e224]:
+            - generic [aria-hidden] [ref=f2e229]: "02"
+            - heading "Fabrication" [level=3] [ref=f2e230]
+            - paragraph [ref=f2e231]: Cut, bent and welded in our Ras Al Khor workshop on fiber laser, shearing and press brake machines.
+        - listitem [ref=f2e232]:
+          - generic [aria-hidden] [ref=f2e233]: "3"
+          - article [ref=f2e234]:
+            - generic [aria-hidden] [ref=f2e239]: "03"
+            - heading "Installation" [level=3] [ref=f2e240]
+            - paragraph [ref=f2e241]: Our team delivers, installs and levels every unit and fits the hoods and ducting on site.
+        - listitem [ref=f2e242]:
+          - generic [aria-hidden] [ref=f2e243]: "4"
+          - article [ref=f2e244]:
+            - generic [aria-hidden] [ref=f2e250]: "04"
+            - heading "After Support" [level=3] [ref=f2e251]
+            - paragraph [ref=f2e252]: Maintenance, repairs and chiller service after handover, so the kitchen keeps running.
+    - generic [ref=f2e255]:
+      - generic [ref=f2e257]:
+        - paragraph [ref=f2e258]: Products
+        - heading "21 custom fabricated product ranges" [level=2] [ref=f2e260]
+        - paragraph [ref=f2e261]: Every item is made to order in our Dubai workshop. Pick a category, then open a product to see all its photos.
+      - group "Filter products by category" [ref=f2e263]:
+        - button "All21" [ref=f2e264] [cursor=pointer]
+        - button "Ventilation2" [ref=f2e267] [cursor=pointer]
+        - button "Fabrication3" [ref=f2e269] [cursor=pointer]
+        - button "Cooking Equipment5" [ref=f2e271] [cursor=pointer]
+        - button "Food Service3" [ref=f2e273] [cursor=pointer]
+        - button "Storage & Handling3" [ref=f2e275] [cursor=pointer]
+        - button "Refrigeration3" [active] [pressed] [ref=f2e277] [cursor=pointer]
+        - button "Architectural1" [ref=f2e279] [cursor=pointer]
+        - button "Turnkey Projects1" [ref=f2e281] [cursor=pointer]
+      - list [ref=f2e283]:
+        - listitem [ref=f2e569]:
+          - button "View Work Top Chiller" [ref=f2e571] [cursor=pointer]:
+            - generic [ref=f2e572]:
+              - generic [ref=f2e573]: Refrigeration
+              - generic [ref=f2e574]: "4"
+            - generic [ref=f2e581]:
+              - heading "Work Top Chiller" [level=3] [ref=f2e582]
+              - paragraph [ref=f2e583]: Under-counter chillers with doors or drawers and a stainless steel worktop, plus refrigerated salad and buffet counters.
+        - listitem [ref=f2e588]:
+          - button "View Upright Chiller & Freezer" [ref=f2e590] [cursor=pointer]:
+            - generic [ref=f2e591]:
+              - generic [ref=f2e592]: Refrigeration
+              - generic [ref=f2e593]: "5"
+            - generic [ref=f2e600]:
+              - heading "Upright Chiller & Freezer" [level=3] [ref=f2e601]
+              - paragraph [ref=f2e602]: Single, double and four-door upright chillers and freezers, glass-door display chillers and back-bar coolers.
+        - listitem [ref=f2e607]:
+          - button "View Glass Display Counters, Chiller & Hot Warmer" [ref=f2e609] [cursor=pointer]:
+            - generic [ref=f2e610]:
+              - generic [ref=f2e611]: Refrigeration
+              - generic [ref=f2e612]: "4"
+            - generic [ref=f2e619]:
+              - heading "Glass Display Counters, Chiller & Hot Warmer" [level=3] [ref=f2e620]
+              - paragraph [ref=f2e621]: Chilled and heated glass display counters for cakes, pastries, juices and ready food, with straight or curved glass.
+    - generic [ref=f2e685]:
+      - generic [ref=f2e686]:
+        - paragraph [ref=f2e687]: Why AL RAEES
+        - heading "Built to last, made to fit" [level=2] [ref=f2e689]
+        - paragraph [ref=f2e690]: Six reasons hotels, restaurants and contractors across the UAE bring their stainless steel work to us.
+      - list [ref=f2e691]:
+        - listitem [ref=f2e692]:
+          - article [ref=f2e694]:
+            - heading "Custom Design" [level=3] [ref=f2e702]
+            - paragraph [ref=f2e703]: Every hood, table and counter is drawn to your measurements, not picked from a catalogue.
+        - listitem [ref=f2e704]:
+          - article [ref=f2e706]:
+            - heading "Premium SS 304" [level=3] [ref=f2e712]
+            - paragraph [ref=f2e713]: Food-grade SS 304 stainless steel that resists corrosion, heat and daily cleaning.
+        - listitem [ref=f2e714]:
+          - article [ref=f2e716]:
+            - heading "In-House Factory" [level=3] [ref=f2e721]
+            - paragraph [ref=f2e722]: Design, cutting, bending and welding under one roof in Industrial Area No.1, Ras Al Khor.
+        - listitem [ref=f2e723]:
+          - article [ref=f2e725]:
+            - heading "Expert Workmanship" [level=3] [ref=f2e731]
+            - paragraph [ref=f2e732]: Qualified, experienced fabricators with clean welds, tight joints and a polished finish.
+        - listitem [ref=f2e733]:
+          - article [ref=f2e735]:
+            - heading "On-Time Delivery" [level=3] [ref=f2e741]
+            - paragraph [ref=f2e742]: Production planned around your opening date, with installation scheduled in advance.
+        - listitem [ref=f2e743]:
+          - article [ref=f2e745]:
+            - heading "Cost Saving" [level=3] [ref=f2e753]
+            - paragraph [ref=f2e754]: Factory-direct pricing and designs that use material efficiently, without cutting corners.
+    - generic [ref=f2e758]:
+      - generic [ref=f2e759]:
+        - paragraph [ref=f2e760]: Our machinery
+        - heading "An in-house factory with modern equipment" [level=2] [ref=f2e762]
+        - paragraph [ref=f2e763]: Laser cutting, shearing, bending, rolling and welding all happen in our own workshop, so quality and timing stay in our hands.
+      - generic [ref=f2e765]:
+        - list [ref=f2e766]:
+          - listitem [ref=f2e767]:
+            - heading "Fiber Laser Cutting Machine" [level=3] [ref=f2e771]
+          - listitem [ref=f2e772]:
+            - heading "Hydraulic Shearing Machine" [level=3] [ref=f2e776]
+          - listitem [ref=f2e777]:
+            - heading "Hydraulic Press Brake" [level=3] [ref=f2e781]
+          - listitem [ref=f2e782]:
+            - heading "Laser Welding Machine" [level=3] [ref=f2e786]
+        - list [ref=f2e787]:
+          - listitem [ref=f2e788]:
+            - heading "Corner Notching Machine" [level=3] [ref=f2e792]
+          - listitem [ref=f2e793]:
+            - heading "Plate Rolling Machine" [level=3] [ref=f2e797]
+          - listitem [ref=f2e798]:
+            - heading "Pillar Drill" [level=3] [ref=f2e802]
+    - generic [ref=f2e804]:
+      - generic [ref=f2e805]:
+        - paragraph [ref=f2e806]: Our work
+        - heading "From blueprint to delivered" [level=2] [ref=f2e808]
+        - paragraph [ref=f2e809]: Drag the handle across each project to switch between the blueprint view and the finished stainless steel work.
+      - generic [ref=f2e810]:
+        - figure "Hotel production kitchen" [ref=f2e811]:
+          - generic [ref=f2e812]:
+            - img "Hotel production kitchen, finished work" [ref=f2e813]
+            - generic: Blueprint
+            - generic: Delivered
+            - slider "Compare blueprint view and finished photo of Hotel production kitchen" [ref=f2e816]: "50"
+        - figure "Food truck kitchen fit-out" [ref=f2e818]:
+          - generic [ref=f2e819]:
+            - img "Food truck kitchen fit-out, finished work" [ref=f2e820]
+            - generic: Blueprint
+            - generic: Delivered
+            - slider "Compare blueprint view and finished photo of Food truck kitchen fit-out" [ref=f2e823]: "50"
+        - figure "Mobile kitchen interior" [ref=f2e825]:
+          - generic [ref=f2e826]:
+            - img "Mobile kitchen interior, finished work" [ref=f2e827]
+            - generic: Blueprint
+            - generic: Delivered
+            - slider "Compare blueprint view and finished photo of Mobile kitchen interior" [ref=f2e830]: "50"
+        - figure "Stainless steel wall cladding" [ref=f2e832]:
+          - generic [ref=f2e833]:
+            - img "Stainless steel wall cladding, finished work" [ref=f2e834]
+            - generic: Blueprint
+            - generic: Delivered
+            - slider "Compare blueprint view and finished photo of Stainless steel wall cladding" [ref=f2e837]: "50"
+        - figure "Exhaust ducting installation" [ref=f2e839]:
+          - generic [ref=f2e840]:
+            - img "Exhaust ducting installation, finished work" [ref=f2e841]
+            - generic: Blueprint
+            - generic: Delivered
+            - slider "Compare blueprint view and finished photo of Exhaust ducting installation" [ref=f2e844]: "50"
+    - generic [ref=f2e848]:
+      - generic [ref=f2e849]:
+        - paragraph [ref=f2e850]: Testimonials
+        - heading "What our clients say" [level=2] [ref=f2e852]
+      - generic [ref=f2e853]:
+        - figure "Bakery manager Sharjah" [ref=f2e964]:
+          - blockquote [ref=f2e965]: “The bakery trolleys, trays and work tables arrived on the date they promised and were installed in one day.”
+          - generic [ref=f2e968]:
+            - generic [ref=f2e969]: Bakery manager
+            - text: Sharjah
+        - generic [ref=f2e865]:
+          - generic [ref=f2e866]:
+            - button "Show testimonial 1" [ref=f2e867] [cursor=pointer]
+            - button "Show testimonial 2" [ref=f2e869] [cursor=pointer]
+            - button "Show testimonial 3" [ref=f2e871] [cursor=pointer]
+            - button "Show testimonial 4" [ref=f2e873] [cursor=pointer]
+          - generic [ref=f2e875]:
+            - button "Previous testimonial" [ref=f2e876] [cursor=pointer]
+            - button "Next testimonial" [ref=f2e879] [cursor=pointer]
+    - generic [ref=f2e883]:
+      - generic [ref=f2e884]:
+        - generic [ref=f2e885]:
+          - paragraph [ref=f2e886]: FAQ
+          - heading "Questions we are often asked" [level=2] [ref=f2e888]
+          - paragraph [ref=f2e889]: Can't find your answer? Call or email us and we will reply the same day.
+        - generic [ref=f2e890]:
+          - link "+971 4 547 1982" [ref=f2e891] [cursor=pointer]:
+            - /url: tel:+97145471982
+          - link "info@alraeesmetal.com" [ref=f2e892] [cursor=pointer]:
+            - /url: mailto:info@alraeesmetal.com
+      - list [ref=f2e893]:
+        - listitem [ref=f2e894]:
+          - heading [level=3] [ref=f2e895]:
+            - button [expanded] [ref=f2e896] [cursor=pointer]
+          - region "Can you make equipment to custom sizes?" [ref=f2e899]:
+            - paragraph [ref=f2e900]: Yes. Every item is fabricated in our Ras Al Khor workshop to your drawings or our site measurements, so hoods, tables, sinks and counters fit the space exactly.
+        - listitem [ref=f2e901]:
+          - heading [level=3] [ref=f2e902]:
+            - button [ref=f2e903] [cursor=pointer]
+        - listitem [ref=f2e906]:
+          - heading [level=3] [ref=f2e907]:
+            - button [ref=f2e908] [cursor=pointer]
+        - listitem [ref=f2e911]:
+          - heading [level=3] [ref=f2e912]:
+            - button [ref=f2e913] [cursor=pointer]
+        - listitem [ref=f2e916]:
+          - heading [level=3] [ref=f2e917]:
+            - button [ref=f2e918] [cursor=pointer]
+        - listitem [ref=f2e921]:
+          - heading [level=3] [ref=f2e922]:
+            - button [ref=f2e923] [cursor=pointer]
+        - listitem [ref=f2e926]:
+          - heading [level=3] [ref=f2e927]:
+            - button [ref=f2e928] [cursor=pointer]
+        - listitem [ref=f2e931]:
+          - heading [level=3] [ref=f2e932]:
+            - button [ref=f2e933] [cursor=pointer]
+  - contentinfo [ref=f2e936]:
+    - generic [ref=f2e937]:
+      - generic [ref=f2e938]:
+        - paragraph [ref=f2e939]: AL RAEES Metal Utensils Manufacturing LLC
+        - paragraph [ref=f2e940]: Perfection To Durability
+        - generic [ref=f2e941]: Industrial Area No.1, Ras Al Khor, Dubai - UAE
+      - generic [ref=f2e942]:
+        - paragraph [ref=f2e943]: Phone
+        - list [ref=f2e944]:
+          - listitem [ref=f2e945]:
+            - link "+971 4 547 1982" [ref=f2e946] [cursor=pointer]:
+              - /url: tel:+97145471982
+          - listitem [ref=f2e947]:
+            - link "+971 50 585 3835" [ref=f2e948] [cursor=pointer]:
+              - /url: tel:+971505853835
+          - listitem [ref=f2e949]:
+            - link "+971 52 613 2716" [ref=f2e950] [cursor=pointer]:
+              - /url: tel:+971526132716
+      - generic [ref=f2e951]:
+        - paragraph [ref=f2e952]: Email
+        - list [ref=f2e953]:
+          - listitem [ref=f2e954]:
+            - link "alraees2021@gmail.com" [ref=f2e955] [cursor=pointer]:
+              - /url: mailto:alraees2021@gmail.com
+          - listitem [ref=f2e956]:
+            - link "info@alraeesmetal.com" [ref=f2e957] [cursor=pointer]:
+              - /url: mailto:info@alraeesmetal.com
+    - generic [ref=f2e958]: © 2026 AL RAEES Metal Utensils Manufacturing LLC. All rights reserved.
+  - alert [ref=f2e972]

@@ -1,0 +1,104 @@
+'use client';
+
+import { useRef } from 'react';
+import Image from 'next/image';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { CheckCircle2 } from 'lucide-react';
+import { stats } from '@/data/content';
+import { about, images, industries } from '@/data/site';
+import Counter from './ui/Counter';
+import SectionHeading from './ui/SectionHeading';
+
+export default function About() {
+  const section = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] });
+  const slow = useTransform(scrollYProgress, [0, 1], [40, -40]);
+  const fast = useTransform(scrollYProgress, [0, 1], [110, -110]);
+  const parallax = (value) => (reduceMotion ? undefined : { y: value });
+
+  return (
+    <section id="about" ref={section} className="bg-brushed relative overflow-hidden py-20 sm:py-28">
+      <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="relative mx-auto w-full max-w-xl pb-16 pr-6 sm:pb-24 sm:pr-16">
+          <motion.div
+            style={parallax(slow)}
+            className="relative aspect-[991/607] overflow-hidden rounded-3xl border-4 border-white shadow-deep"
+          >
+            <Image
+              src={images.hero}
+              alt="Stainless steel commercial kitchen with over shelves and cooking line"
+              fill
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              className="object-cover"
+            />
+          </motion.div>
+          <motion.div
+            style={parallax(fast)}
+            className="absolute bottom-0 right-0 w-[48%] overflow-hidden rounded-2xl border-4 border-white shadow-deep"
+          >
+            <div className="relative aspect-[358/289]">
+              <Image src={images.factory[0]} alt="Sheet metal being cut on a shearing machine in the AL RAEES workshop" fill sizes="25vw" className="object-cover" />
+            </div>
+          </motion.div>
+          <motion.div
+            style={parallax(fast)}
+            className="absolute -left-2 bottom-6 w-[34%] overflow-hidden rounded-2xl border-4 border-white shadow-deep sm:-left-6"
+          >
+            <div className="relative aspect-[358/216]">
+              <Image src={images.factory[1]} alt="Stainless steel sheet being folded on a press brake" fill sizes="20vw" className="object-cover" />
+            </div>
+          </motion.div>
+          <div
+            aria-hidden="true"
+            className="absolute -right-2 -top-6 -z-10 h-40 w-40 rounded-full bg-brand-blue/20 blur-2xl"
+          />
+        </div>
+
+        <div>
+          <SectionHeading
+            eyebrow="About us"
+            title="Dubai's stainless steel workshop for kitchens and architecture"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="mt-6 space-y-4 text-base leading-relaxed text-neutral-700"
+          >
+            <p>{about[0]}</p>
+            <p>{about[3]}</p>
+          </motion.div>
+
+          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-medium text-brand-deep sm:grid-cols-4">
+            {industries.map((industry) => (
+              <li key={industry} className="flex items-center gap-2">
+                <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-red" />
+                {industry}
+              </li>
+            ))}
+          </ul>
+
+          <dl className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {stats.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                className="border-metal rounded-2xl p-4 text-center shadow-[0_12px_30px_-18px_rgba(11,61,145,0.6)]"
+              >
+                <dd className="text-metal-blue font-display text-3xl font-extrabold sm:text-4xl">
+                  <Counter value={stat.value} suffix={stat.suffix} />
+                </dd>
+                <dt className="mt-1 text-xs font-medium uppercase tracking-wider text-neutral-500">{stat.label}</dt>
+              </motion.div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}

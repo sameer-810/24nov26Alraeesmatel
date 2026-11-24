@@ -1,0 +1,201 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - link "AL RAEES Metal Utensils Manufacturing LLC home" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+        - img "AL RAEES Metal Utensils Manufacturing LLC" [ref=f2e6]
+      - navigation "Main" [ref=f2e7]:
+        - list [ref=f2e8]:
+          - listitem [ref=f2e9]:
+            - link "Home" [ref=f2e10] [cursor=pointer]:
+              - /url: /#top
+          - listitem [ref=f2e11]:
+            - link "About" [ref=f2e12] [cursor=pointer]:
+              - /url: /#about
+          - listitem [ref=f2e13]:
+            - link "Process" [ref=f2e14] [cursor=pointer]:
+              - /url: /#process
+          - listitem [ref=f2e15]:
+            - link "Products" [ref=f2e16] [cursor=pointer]:
+              - /url: /#products
+          - listitem [ref=f2e17]:
+            - link "Machinery" [ref=f2e18] [cursor=pointer]:
+              - /url: /#machinery
+          - listitem [ref=f2e19]:
+            - link "Gallery" [ref=f2e20] [cursor=pointer]:
+              - /url: /#gallery
+          - listitem [ref=f2e21]:
+            - link "FAQ" [ref=f2e22] [cursor=pointer]:
+              - /url: /#faq
+          - listitem [ref=f2e23]:
+            - link "Contact" [ref=f2e24] [cursor=pointer]:
+              - /url: /#contact
+      - link "Call +971 4 547 1982" [ref=f2e26] [cursor=pointer]:
+        - /url: tel:+97145471982
+        - generic [ref=f2e29]: Call Us
+  - main [ref=f2e30]:
+    - generic [ref=f2e32]:
+      - navigation "Breadcrumb" [ref=f2e33]:
+        - list [ref=f2e34]:
+          - listitem [ref=f2e35]:
+            - link "Home" [ref=f2e36] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f2e39]:
+            - link "Products" [ref=f2e40] [cursor=pointer]:
+              - /url: /#products
+          - listitem [ref=f2e43]: Exhaust Hood
+      - paragraph [ref=f2e44]: Ventilation
+      - heading "Exhaust Hood" [level=1] [ref=f2e45]
+    - generic [ref=f2e47]:
+      - generic [ref=f2e49]:
+        - img "Exhaust Hood, photo 1 of 4" [ref=f2e52]
+        - list [ref=f2e53]:
+          - listitem [ref=f2e54]:
+            - button "Show photo 1" [ref=f2e55] [cursor=pointer]
+          - listitem [ref=f2e56]:
+            - button "Show photo 2" [ref=f2e57] [cursor=pointer]
+          - listitem [ref=f2e58]:
+            - button "Show photo 3" [ref=f2e59] [cursor=pointer]
+          - listitem [ref=f2e60]:
+            - button "Show photo 4" [ref=f2e61] [cursor=pointer]
+      - generic [ref=f2e62]:
+        - paragraph [ref=f2e63]: Wall-mounted and island exhaust hoods in stainless steel with removable baffle filters, built to the size of your cooking line.
+        - list [ref=f2e64]:
+          - listitem [ref=f2e65]: Fabricated to your measurements and drawings
+          - listitem [ref=f2e69]: Food-grade SS 304 stainless steel
+          - listitem [ref=f2e73]: Delivered and installed by our own team
+        - generic [ref=f2e77]:
+          - paragraph [ref=f2e78]: Need exhaust hood?
+          - paragraph [ref=f2e79]: Send your sizes or drawings and we will reply with a design and a quotation.
+          - generic [ref=f2e80]:
+            - link "Request a Quote" [ref=f2e81] [cursor=pointer]:
+              - /url: /?product=exhaust-hood#contact
+            - link "WhatsApp" [ref=f2e85] [cursor=pointer]:
+              - /url: https://wa.me/971505853835?text=Hello%20AL%20RAEES%2C%20I%20would%20like%20a%20quotation%20for%3A%20Exhaust%20Hood
+            - link "+971 50 585 3835" [ref=f2e88] [cursor=pointer]:
+              - /url: tel:+971505853835
+        - link "All products" [ref=f2e91] [cursor=pointer]:
+          - /url: /#products
+    - region [ref=f2e94]:
+      - generic [ref=f2e95]:
+        - heading "Related products" [level=2] [ref=f2e96]
+        - list [ref=f2e97]:
+          - listitem [ref=f2e98]:
+            - link "Ventilation Ecological & Ducting Work" [ref=f2e99] [cursor=pointer]:
+              - /url: /products/ecological-ducting-work
+              - generic [ref=f2e101]:
+                - paragraph [ref=f2e102]: Ventilation
+                - heading "Ecological & Ducting Work" [level=3] [ref=f2e103]
+          - listitem [ref=f2e104]:
+            - link "Fabrication Washing Sinks" [ref=f2e105] [cursor=pointer]:
+              - /url: /products/washing-sinks
+              - generic [ref=f2e107]:
+                - paragraph [ref=f2e108]: Fabrication
+                - heading "Washing Sinks" [level=3] [ref=f2e109]
+          - listitem [ref=f2e110]:
+            - link "Fabrication Tables, Over Shelf & Base Cabinet" [ref=f2e111] [cursor=pointer]:
+              - /url: /products/tables-over-shelf-base-cabinet
+              - generic [ref=f2e113]:
+                - paragraph [ref=f2e114]: Fabrication
+                - heading "Tables, Over Shelf & Base Cabinet" [level=3] [ref=f2e115]
+          - listitem [ref=f2e116]:
+            - link "Storage & Handling Wall Shelf & Wall Cabinet" [ref=f2e117] [cursor=pointer]:
+              - /url: /products/wall-shelf-wall-cabinet
+              - generic [ref=f2e119]:
+                - paragraph [ref=f2e120]: Storage & Handling
+                - heading "Wall Shelf & Wall Cabinet" [level=3] [ref=f2e121]
+  - contentinfo [ref=f2e122]:
+    - generic [ref=f2e124]:
+      - generic [ref=f2e125]:
+        - link "AL RAEES Metal Utensils Manufacturing LLC home" [ref=f2e126] [cursor=pointer]:
+          - /url: /
+          - img "AL RAEES Metal Utensils Manufacturing LLC" [ref=f2e127]
+        - paragraph [ref=f2e128]: Perfection To Durability
+        - paragraph [ref=f2e129]: AL RAEES Metal Manufacturing LLC is a Dubai based stainless steel and metal fabrication company that provides a broad spectrum of kitchen products to the restaurant and construction industry.
+        - link "Download brochure (PDF)" [ref=f2e130] [cursor=pointer]:
+          - /url: /Brochure_New-01_2.pdf
+      - generic [ref=f2e134]:
+        - heading "Company" [level=2] [ref=f2e135]
+        - list [ref=f2e138]:
+          - listitem [ref=f2e139]:
+            - link "Home" [ref=f2e140] [cursor=pointer]:
+              - /url: /#top
+          - listitem [ref=f2e141]:
+            - link "About" [ref=f2e142] [cursor=pointer]:
+              - /url: /#about
+          - listitem [ref=f2e143]:
+            - link "Process" [ref=f2e144] [cursor=pointer]:
+              - /url: /#process
+          - listitem [ref=f2e145]:
+            - link "Products" [ref=f2e146] [cursor=pointer]:
+              - /url: /#products
+          - listitem [ref=f2e147]:
+            - link "Machinery" [ref=f2e148] [cursor=pointer]:
+              - /url: /#machinery
+          - listitem [ref=f2e149]:
+            - link "Gallery" [ref=f2e150] [cursor=pointer]:
+              - /url: /#gallery
+          - listitem [ref=f2e151]:
+            - link "FAQ" [ref=f2e152] [cursor=pointer]:
+              - /url: /#faq
+          - listitem [ref=f2e153]:
+            - link "Contact" [ref=f2e154] [cursor=pointer]:
+              - /url: /#contact
+      - generic [ref=f2e155]:
+        - heading "Products" [level=2] [ref=f2e156]
+        - list [ref=f2e159]:
+          - listitem [ref=f2e160]:
+            - link "Exhaust Hood" [ref=f2e161] [cursor=pointer]:
+              - /url: /products/exhaust-hood
+          - listitem [ref=f2e162]:
+            - link "Washing Sinks" [ref=f2e163] [cursor=pointer]:
+              - /url: /products/washing-sinks
+          - listitem [ref=f2e164]:
+            - link "Tables, Over Shelf & Base Cabinet" [ref=f2e165] [cursor=pointer]:
+              - /url: /products/tables-over-shelf-base-cabinet
+          - listitem [ref=f2e166]:
+            - link "Wall Shelf & Wall Cabinet" [ref=f2e167] [cursor=pointer]:
+              - /url: /products/wall-shelf-wall-cabinet
+          - listitem [ref=f2e168]:
+            - link "Cooking Range" [ref=f2e169] [cursor=pointer]:
+              - /url: /products/cooking-range
+          - listitem [ref=f2e170]:
+            - link "Parata Tawa & Buffers" [ref=f2e171] [cursor=pointer]:
+              - /url: /products/parata-tawa-buffers
+          - listitem [ref=f2e172]:
+            - link "Shawarma, Tandoor & Griller" [ref=f2e173] [cursor=pointer]:
+              - /url: /products/shawarma-tandoor-griller
+          - listitem [ref=f2e174]:
+            - link "Upright Shelves & Upright Cabinets" [ref=f2e175] [cursor=pointer]:
+              - /url: /products/upright-shelves-cabinets
+          - listitem [ref=f2e176]:
+            - link "All 21 products →" [ref=f2e177] [cursor=pointer]:
+              - /url: /#products
+      - generic [ref=f2e178]:
+        - heading "Get in touch" [level=2] [ref=f2e179]
+        - list [ref=f2e182]:
+          - listitem [ref=f2e183]:
+            - link "Industrial Area No.1, Ras Al Khor, Dubai - UAE" [ref=f2e187] [cursor=pointer]:
+              - /url: https://goo.gl/maps/pZiBZW2ULsKjPk2X7
+          - listitem [ref=f2e188]:
+            - generic [ref=f2e191]:
+              - link "+971 4 547 1982" [ref=f2e192] [cursor=pointer]:
+                - /url: tel:+97145471982
+              - link "+971 50 585 3835" [ref=f2e193] [cursor=pointer]:
+                - /url: tel:+971505853835
+              - link "+971 52 613 2716" [ref=f2e194] [cursor=pointer]:
+                - /url: tel:+971526132716
+          - listitem [ref=f2e195]:
+            - generic [ref=f2e199]:
+              - link "alraees2021@gmail.com" [ref=f2e200] [cursor=pointer]:
+                - /url: mailto:alraees2021@gmail.com
+              - link "info@alraeesmetal.com" [ref=f2e201] [cursor=pointer]:
+                - /url: mailto:info@alraeesmetal.com
+    - generic [ref=f2e203]:
+      - paragraph [ref=f2e204]: © 2026 AL RAEES Metal Utensils Manufacturing LLC. All rights reserved.
+      - paragraph [ref=f2e205]: Stainless steel fabrication · Ras Al Khor, Dubai · www.alraeesmetal.com
+  - link "Chat with us on WhatsApp" [ref=f2e207] [cursor=pointer]:
+    - /url: https://wa.me/971505853835?text=Hello%20AL%20RAEES%2C%20I%20would%20like%20a%20quotation.
+  - alert [ref=f2e211]

@@ -1,0 +1,115 @@
+import { Inter, Poppins } from 'next/font/google';
+import Navbar from '@/components/Navbar';
+import FloatingActions from '@/components/FloatingActions';
+import Footer from '@/components/Footer';
+import SmoothScroll from '@/components/SmoothScroll';
+import { products } from '@/data/products';
+import { company } from '@/data/site';
+import './globals.css';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-poppins',
+  display: 'swap',
+});
+
+const description =
+  'AL RAEES Metal Utensils Manufacturing LLC is a Dubai based stainless steel and metal fabrication company: commercial kitchen equipment, exhaust hoods, chillers, wall cladding, hand railing and ducting work. Industrial Area No.1, Ras Al Khor, Dubai.';
+
+export const metadata = {
+  metadataBase: new URL(company.url),
+  title: {
+    default: `${company.name} | Stainless Steel Kitchen Equipment, Dubai`,
+    template: `%s | ${company.shortName} Metal`,
+  },
+  description,
+  keywords: [
+    'stainless steel fabrication Dubai',
+    'commercial kitchen equipment UAE',
+    'kitchen exhaust hood',
+    'stainless steel sinks and tables',
+    'bain marie',
+    'work top chiller',
+    'wall cladding',
+    'hand railing',
+    'ducting work',
+    'Ras Al Khor',
+    'AL RAEES Metal',
+  ],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_AE',
+    url: company.url,
+    siteName: company.name,
+    title: `${company.name} | ${company.tagline}`,
+    description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${company.name} | ${company.tagline}`,
+    description,
+  },
+  robots: { index: true, follow: true },
+  // Social preview images come from app/opengraph-image.jpg and app/twitter-image.jpg.
+  // Optional: paste the Google Search Console verification token into GOOGLE_SITE_VERIFICATION.
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  formatDetection: { telephone: true, email: true, address: true },
+  category: 'business',
+};
+
+export const viewport = {
+  themeColor: '#0072BC',
+  width: 'device-width',
+  initialScale: 1,
+};
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${company.url}/#business`,
+  name: company.name,
+  slogan: company.tagline,
+  description,
+  url: company.url,
+  logo: `${company.url}${company.logo}`,
+  image: `${company.url}/images/extracted/hero-kitchen.jpg`,
+  telephone: company.phones,
+  email: company.emails,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Industrial Area No.1, Ras Al Khor',
+    addressLocality: 'Dubai',
+    addressRegion: 'Dubai',
+    addressCountry: 'AE',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: company.geo.latitude, longitude: company.geo.longitude },
+  hasMap: company.mapUrl,
+  areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+  knowsAbout: products.map((product) => product.name),
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
+        <SmoothScroll />
+        <Navbar />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <FloatingActions />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,101 @@
+{
+  "comment": "Crop boxes for the brochure. Every page of the PDF is one flattened 1240x1753 scan, so individual photos are cut out by coordinates. Boxes are [left, top, right, bottom] in pixels of the base size; both extraction scripts scale them to the real image size.",
+  "base": { "width": 1240, "height": 1753 },
+  "cardInset": 12,
+  "columns": {
+    "four": [[37, 310], [332, 606], [628, 901], [923, 1197]],
+    "five": [[35, 253], [271, 489], [508, 726], [745, 963], [981, 1198]],
+    "truck": [[43, 316], [339, 612], [634, 907], [930, 1203]]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "file": "page1-hero",
+      "crops": [
+        { "file": "logo", "box": [185, 88, 1057, 257] },
+        { "file": "hero-kitchen", "box": [125, 449, 1116, 1056] },
+        { "file": "hero-kitchen-range", "box": [203, 1155, 397, 1349] },
+        { "file": "hero-escalator-cladding", "box": [492, 1117, 748, 1373] },
+        { "file": "hero-lift-cladding", "box": [843, 1153, 1037, 1347] }
+      ]
+    },
+    {
+      "page": 2,
+      "file": "page2-factory",
+      "crops": [
+        { "file": "factory-shearing", "box": [882, 0, 1240, 289] },
+        { "file": "factory-bending", "box": [882, 304, 1240, 520] },
+        { "file": "factory-welding", "box": [1000, 960, 1240, 1480] },
+        { "file": "factory-grinding", "box": [600, 1180, 1000, 1700] }
+      ]
+    },
+    {
+      "page": 3,
+      "file": "page3-products-1",
+      "grids": [
+        { "slug": "exhaust-hood", "columns": "four", "y": [265, 492] },
+        { "slug": "washing-sinks", "columns": "four", "y": [630, 857] },
+        { "slug": "tables-over-shelf-base-cabinet", "columns": "four", "y": [1007, 1234] },
+        { "slug": "wall-shelf-wall-cabinet", "columns": "five", "y": [1402, 1628] }
+      ]
+    },
+    {
+      "page": 4,
+      "file": "page4-products-2",
+      "grids": [
+        { "slug": "cooking-range", "columns": "four", "y": [213, 440] },
+        { "slug": "parata-tawa-buffers", "columns": "four", "y": [597, 819] },
+        { "slug": "shawarma-tandoor-griller", "columns": "five", "y": [982, 1214] },
+        { "slug": "upright-shelves-cabinets", "columns": "four", "y": [1390, 1611] }
+      ]
+    },
+    {
+      "page": 5,
+      "file": "page5-products-3",
+      "grids": [
+        { "slug": "bain-marie", "columns": "four", "y": [162, 388] },
+        { "slug": "oven-service-trolleys", "columns": "four", "y": [511, 934] },
+        { "slug": "floor-grating-grease-trap", "columns": "four", "y": [1061, 1286] },
+        { "slug": "bbq-unit", "columns": "four", "y": [1413, 1639] }
+      ]
+    },
+    {
+      "page": 6,
+      "file": "page6-products-4",
+      "grids": [
+        { "slug": "gas-mandi-pizza-oven", "columns": "four", "y": [163, 411] },
+        { "slug": "bakery-items", "columns": "five", "y": [559, 760] },
+        { "slug": "banquet-trolley", "columns": "four", "y": [915, 1207] },
+        { "slug": "work-top-chiller", "columns": "four", "y": [1363, 1590] }
+      ]
+    },
+    {
+      "page": 7,
+      "file": "page7-machines",
+      "grids": [
+        { "slug": "upright-chiller-freezer", "columns": "five", "y": [143, 412] },
+        { "slug": "glass-display-counters", "columns": "four", "y": [520, 746] },
+        { "slug": "wall-cladding-hand-railing", "columns": "four", "y": [848, 1075] },
+        { "slug": "wall-cladding-hand-railing", "columns": "four", "y": [1090, 1316], "start": 5 },
+        { "slug": "ecological-ducting-work", "columns": "four", "y": [1411, 1637] }
+      ]
+    },
+    {
+      "page": 8,
+      "file": "page8-contact",
+      "grids": [
+        { "slug": "mobile-truck-kitchen-setup", "columns": "truck", "y": [143, 369] }
+      ],
+      "crops": [
+        { "file": "machine-hydraulic-shearing", "box": [128, 580, 440, 795] },
+        { "file": "machine-press-brake", "box": [832, 518, 1145, 752] },
+        { "file": "machine-fiber-laser-cutting", "box": [462, 708, 808, 888] },
+        { "file": "machine-corner-notching", "box": [278, 898, 468, 1122] },
+        { "file": "machine-plate-rolling", "box": [528, 1008, 790, 1160] },
+        { "file": "machine-laser-welding", "box": [826, 858, 1030, 1052] },
+        { "file": "machine-pillar-drill", "box": [1118, 815, 1224, 992] },
+        { "file": "location-qr", "box": [915, 1422, 1148, 1655] }
+      ]
+    }
+  ]
+}
