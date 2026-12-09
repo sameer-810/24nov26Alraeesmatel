@@ -7,10 +7,12 @@ import { ArrowUpRight, Phone, Send, X } from 'lucide-react';
 import { company, phoneHref } from '@/data/site';
 import { lockScroll, scrollToHash } from '@/lib/scroll';
 import { PRODUCT_EVENT } from './ContactForm';
+import { useI18n } from './LanguageProvider';
 import ProductGallery from './ProductGallery';
 
 // Dialog with the full photo set of one product and quote actions.
 export default function ProductModal({ product, onClose }) {
+  const { t } = useI18n();
   const closeButton = useRef(null);
 
   useEffect(() => {
@@ -62,8 +64,8 @@ export default function ProductModal({ product, onClose }) {
               ref={closeButton}
               type="button"
               onClick={onClose}
-              aria-label="Close"
-              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-navy transition-colors hover:bg-gold hover:text-navy"
+              aria-label={t('Close')}
+              className="absolute end-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-navy transition-colors hover:bg-gold hover:text-navy"
             >
               <X aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -71,19 +73,19 @@ export default function ProductModal({ product, onClose }) {
             <ProductGallery key={product.slug} product={product} />
 
             <div className="flex flex-col">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">{product.category}</p>
-              <h3 id="product-modal-title" className="mt-2 pr-10 font-luxe text-2xl font-bold tracking-wide text-navy sm:text-3xl">
-                {product.name}
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">{t(product.category)}</p>
+              <h3 id="product-modal-title" className="mt-2 pe-10 font-luxe text-2xl font-bold tracking-wide text-navy sm:text-3xl">
+                {t(product.name)}
               </h3>
-              <p className="mt-4 leading-relaxed text-neutral-600">{product.description}</p>
+              <p className="mt-4 leading-relaxed text-neutral-600">{t(product.description)}</p>
               <p className="mt-4 text-sm text-neutral-500">
-                Made to your size in stainless steel. Send us your measurements or drawings for a quotation.
+                {t('Made to your size in stainless steel. Send us your measurements or drawings for a quotation.')}
               </p>
               <Link
                 href={`/products/${product.slug}`}
                 className="mt-4 inline-flex items-center gap-1 font-display text-sm font-semibold text-brand-blue hover:text-gold-deep"
               >
-                Open product page <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                {t('Open product page')} <ArrowUpRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
               </Link>
               <div className="mt-auto flex flex-wrap gap-3 pt-8">
                 <button
@@ -91,13 +93,13 @@ export default function ProductModal({ product, onClose }) {
                   onClick={requestQuote}
                   className="btn-gold px-5 py-3"
                 >
-                  <Send aria-hidden="true" className="h-4 w-4" /> Request a Quote
+                  <Send aria-hidden="true" className="h-4 w-4" /> {t('Request a Quote')}
                 </button>
                 <a
                   href={phoneHref(company.phones[1])}
                   className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-5 py-3 font-display text-sm font-semibold text-navy transition-colors hover:border-gold"
                 >
-                  <Phone aria-hidden="true" className="h-4 w-4" /> {company.phones[1]}
+                  <Phone aria-hidden="true" className="h-4 w-4" /> <span dir="ltr">{company.phones[1]}</span>
                 </a>
               </div>
             </div>

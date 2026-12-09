@@ -7,6 +7,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight, Phone } from 'lucide-react';
 import { heroBadges, heroEyebrow, stats } from '@/data/content';
 import { company, images } from '@/data/site';
+import { useI18n } from './LanguageProvider';
 import Counter from './ui/Counter';
 import MagneticButton from './ui/MagneticButton';
 import Icon from './ui/Icon';
@@ -37,7 +38,7 @@ class SceneBoundary extends Component {
     if (this.state.failed) {
       return (
         <div className="relative mx-auto mt-10 aspect-[991/607] w-full overflow-hidden rounded-3xl shadow-deep">
-          <Image src={images.hero} alt="Stainless steel commercial kitchen by AL RAEES" fill priority sizes="50vw" className="object-cover" />
+          <Image src={images.hero} alt={this.props.alt} fill priority sizes="50vw" className="object-cover" />
         </div>
       );
     }
@@ -53,6 +54,7 @@ const HEADLINE = [
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function Hero3D() {
+  const { t } = useI18n();
   const section = useRef(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
@@ -79,11 +81,11 @@ export default function Hero3D() {
             className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.3em] text-gold-light shadow-[0_0_24px_-6px_rgba(212,175,55,0.6)] backdrop-blur"
           >
             <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold shadow-[0_0_10px_2px_rgba(212,175,55,0.8)]" />
-            {heroEyebrow}
+            {t(heroEyebrow)}
           </motion.p>
 
-          <h1 className="mt-6 font-luxe text-5xl font-bold uppercase leading-[1] tracking-wide sm:text-6xl xl:text-7xl">
-            <span className="sr-only">{HEADLINE.map((item) => item.word).join(' ')}</span>
+          <h1 className="mt-6 font-luxe text-5xl font-bold uppercase leading-[1] tracking-wide rtl:leading-[1.4] sm:text-6xl xl:text-7xl">
+            <span className="sr-only">{HEADLINE.map((item) => t(item.word)).join(' ')}</span>
             <span aria-hidden="true" className="flex flex-wrap gap-x-4">
               {HEADLINE.map(({ word, className }, index) => (
                 <span key={word} className="overflow-hidden pb-2">
@@ -93,7 +95,7 @@ export default function Hero3D() {
                     transition={{ duration: 1.1, delay: 0.15 + index * 0.18, ease: EASE }}
                     className={`inline-block animate-shimmer ${className}`}
                   >
-                    {word}
+                    {t(word)}
                   </motion.span>
                 </span>
               ))}
@@ -107,7 +109,7 @@ export default function Hero3D() {
             transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-brand-steel sm:text-xl"
           >
-            Custom Stainless Steel Commercial Kitchens &ndash; Designed, Fabricated &amp; Installed in Dubai
+            {t('Custom Stainless Steel Commercial Kitchens – Designed, Fabricated & Installed in Dubai')}
           </motion.p>
 
           <motion.div
@@ -117,10 +119,10 @@ export default function Hero3D() {
             className="mt-9 flex flex-wrap gap-4"
           >
             <MagneticButton href="#products" variant="gold">
-              Explore Products <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              {t('Explore Products')} <ArrowRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
             </MagneticButton>
             <MagneticButton href={`tel:${company.phones[1].replace(/\s/g, '')}`} variant="glass">
-              <Phone aria-hidden="true" className="h-4 w-4" /> Get a Free Quote
+              <Phone aria-hidden="true" className="h-4 w-4" /> {t('Get a Free Quote')}
             </MagneticButton>
           </motion.div>
         </motion.div>
@@ -134,7 +136,7 @@ export default function Hero3D() {
         >
           <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-brand-blue/20 blur-3xl" />
           <div aria-hidden="true" className="absolute inset-[30%] rounded-full bg-gold/10 blur-3xl" />
-          <SceneBoundary>
+          <SceneBoundary alt={t('Stainless steel commercial kitchen by AL RAEES')}>
             <KitchenScene animate={!reduceMotion} />
           </SceneBoundary>
 
@@ -155,7 +157,7 @@ export default function Hero3D() {
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-sheen text-navy">
                 <Icon name={badge.icon} className="h-5 w-5" />
               </span>
-              <span className="font-display text-sm font-semibold">{badge.label}</span>
+              <span className="font-display text-sm font-semibold">{t(badge.label)}</span>
             </motion.div>
           ))}
         </motion.div>
@@ -169,7 +171,7 @@ export default function Hero3D() {
       >
         {stats.map((stat) => (
           <div key={stat.label} className="flex flex-col-reverse px-4 py-4 text-center sm:py-5">
-            <dt className="mt-1 text-[11px] font-medium uppercase tracking-[0.2em] text-brand-steel">{stat.label}</dt>
+            <dt className="mt-1 text-[11px] font-medium uppercase tracking-[0.2em] text-brand-steel">{t(stat.label)}</dt>
             <dd className="text-gold font-luxe text-2xl font-bold sm:text-3xl">
               <Counter value={stat.value} suffix={stat.suffix} />
             </dd>

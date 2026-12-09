@@ -6,10 +6,12 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { CheckCircle2 } from 'lucide-react';
 import { stats } from '@/data/content';
 import { about, images, industries } from '@/data/site';
+import { useI18n } from './LanguageProvider';
 import Counter from './ui/Counter';
 import SectionHeading from './ui/SectionHeading';
 
 export default function About() {
+  const { t } = useI18n();
   const section = useRef(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] });
@@ -26,8 +28,8 @@ export default function About() {
             className="relative aspect-[991/607] overflow-hidden rounded-3xl border-4 border-white shadow-deep ring-1 ring-gold/40"
           >
             <Image
-              src={images.hero}
-              alt="Stainless steel commercial kitchen with over shelves and cooking line"
+              src={images.about}
+              alt={t('Laser cutting head cutting a stainless steel sheet')}
               fill
               sizes="(min-width: 1024px) 40vw, 90vw"
               className="object-cover"
@@ -38,7 +40,7 @@ export default function About() {
             className="absolute bottom-0 right-0 w-[48%] overflow-hidden rounded-2xl border-4 border-white shadow-deep"
           >
             <div className="relative aspect-[358/289]">
-              <Image src={images.factory[0]} alt="Sheet metal being cut on a shearing machine in the AL RAEES workshop" fill sizes="25vw" className="object-cover" />
+              <Image src={images.factory[0]} alt={t('Sheet metal being cut on a shearing machine in the AL RAEES workshop')} fill sizes="25vw" className="object-cover" />
             </div>
           </motion.div>
           <motion.div
@@ -46,7 +48,7 @@ export default function About() {
             className="absolute -left-2 bottom-6 w-[34%] overflow-hidden rounded-2xl border-4 border-white shadow-deep sm:-left-6"
           >
             <div className="relative aspect-[358/216]">
-              <Image src={images.factory[1]} alt="Stainless steel sheet being folded on a press brake" fill sizes="20vw" className="object-cover" />
+              <Image src={images.factory[1]} alt={t('Stainless steel sheet being folded on a press brake')} fill sizes="20vw" className="object-cover" />
             </div>
           </motion.div>
           <div
@@ -57,9 +59,9 @@ export default function About() {
 
         <div>
           <SectionHeading
-            eyebrow="About us"
-            title="Dubai's stainless steel workshop for kitchens and architecture"
-            highlight="Dubai's"
+            eyebrow={t('About us')}
+            title={t("Dubai's stainless steel workshop for kitchens and architecture")}
+            highlight={t("Dubai's")}
           />
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -68,15 +70,15 @@ export default function About() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="mt-6 space-y-4 text-base leading-relaxed text-slate-700"
           >
-            <p>{about[0]}</p>
-            <p>{about[3]}</p>
+            <p>{t(about[0])}</p>
+            <p>{t(about[3])}</p>
           </motion.div>
 
           <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-medium text-navy sm:grid-cols-4">
             {industries.map((industry) => (
               <li key={industry} className="flex items-center gap-2">
                 <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-deep" />
-                {industry}
+                {t(industry)}
               </li>
             ))}
           </ul>
@@ -91,7 +93,7 @@ export default function About() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="flex flex-col-reverse rounded-2xl bg-navy p-4 text-center shadow-card ring-1 ring-gold/30 transition-[box-shadow] duration-300 hover:shadow-glow"
               >
-                <dt className="mt-1 text-xs font-medium uppercase tracking-wider text-brand-steel">{stat.label}</dt>
+                <dt className="mt-1 text-xs font-medium uppercase tracking-wider text-brand-steel">{t(stat.label)}</dt>
                 <dd className="text-gold font-luxe text-3xl font-bold sm:text-4xl">
                   <Counter value={stat.value} suffix={stat.suffix} />
                 </dd>

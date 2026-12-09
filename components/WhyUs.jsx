@@ -2,11 +2,13 @@
 
 import { motion } from 'framer-motion';
 import { whyUs } from '@/data/content';
+import { useI18n } from './LanguageProvider';
 import Icon from './ui/Icon';
 import SectionHeading from './ui/SectionHeading';
 import TiltCard from './ui/TiltCard';
 
 export default function WhyUs() {
+  const { t } = useI18n();
   return (
     <section id="why-us" className="bg-brushed-dark relative overflow-hidden py-20 text-white sm:py-28">
       <div aria-hidden="true" className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
@@ -14,10 +16,10 @@ export default function WhyUs() {
         <SectionHeading
           tone="dark"
           align="center"
-          eyebrow="Why AL RAEES"
-          title="Built to last, made to fit"
-          highlight="made to fit"
-          intro="Six reasons hotels, restaurants and contractors across the UAE bring their stainless steel work to us."
+          eyebrow={t('Why AL RAEES')}
+          title={t('Built to last, made to fit')}
+          highlight={t('made to fit')}
+          intro={t('Six reasons hotels, restaurants and contractors across the UAE bring their stainless steel work to us.')}
         />
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -33,16 +35,16 @@ export default function WhyUs() {
                 <article className="border-metal-dark relative h-full overflow-hidden rounded-3xl p-7 shadow-deep transition-shadow duration-500 group-hover:shadow-glow">
                   <span
                     aria-hidden="true"
-                    className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gold/25 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+                    className="absolute -end-10 -top-10 h-32 w-32 rounded-full bg-gold/25 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
                   />
                   <span className="icon-gold relative h-14 w-14 [transform:translateZ(40px)]">
                     <Icon name={item.icon} className="h-7 w-7" />
                   </span>
-                  <h3 className="relative mt-6 text-xl font-semibold tracking-wide [transform:translateZ(30px)]">{item.title}</h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-brand-steel">{item.text}</p>
+                  <h3 className="relative mt-6 text-xl font-semibold tracking-wide [transform:translateZ(30px)]">{t(item.title)}</h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-brand-steel">{t(item.text)}</p>
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-1 w-0 bg-gold-sheen transition-all duration-500 group-hover:w-full"
+                    className="absolute bottom-0 start-0 h-1 w-0 bg-gold-sheen transition-all duration-500 group-hover:w-full"
                   />
                 </article>
               </TiltCard>

@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { processSteps } from '@/data/content';
+import { useI18n } from './LanguageProvider';
 import Icon from './ui/Icon';
 import SectionHeading from './ui/SectionHeading';
 
@@ -11,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // 4-step timeline: the connecting line draws with scroll, cards flip up in 3D.
 export default function Process() {
+  const { t } = useI18n();
   const root = useRef(null);
 
   useEffect(() => {
@@ -65,24 +67,24 @@ export default function Process() {
         <SectionHeading
           tone="dark"
           align="center"
-          eyebrow="How we work"
-          title="From drawing to a working kitchen"
-          highlight="working kitchen"
-          intro="One team takes your project through every stage, so nothing is lost between the designer, the workshop and the site."
+          eyebrow={t('How we work')}
+          title={t('From drawing to a working kitchen')}
+          highlight={t('working kitchen')}
+          intro={t('One team takes your project through every stage, so nothing is lost between the designer, the workshop and the site.')}
         />
 
-        <ol data-steps className="relative mt-16 grid gap-8 pl-10 lg:grid-cols-4 lg:gap-6 lg:pl-0 lg:pt-14">
-          <span aria-hidden="true" className="absolute bottom-0 left-[15px] top-0 w-px bg-white/10 lg:hidden" />
+        <ol data-steps className="relative mt-16 grid gap-8 ps-10 lg:grid-cols-4 lg:gap-6 lg:ps-0 lg:pt-14">
+          <span aria-hidden="true" className="absolute bottom-0 start-[15px] top-0 w-px bg-white/10 lg:hidden" />
           <span
             aria-hidden="true"
             data-line="y"
-            className="absolute bottom-0 left-[15px] top-0 w-px origin-top bg-gradient-to-b from-gold-light via-brand-steel to-gold-deep lg:hidden"
+            className="absolute bottom-0 start-[15px] top-0 w-px origin-top bg-gradient-to-b from-gold-light via-brand-steel to-gold-deep lg:hidden"
           />
           <span aria-hidden="true" className="absolute left-0 right-0 top-[15px] hidden h-px bg-white/10 lg:block" />
           <span
             aria-hidden="true"
             data-line="x"
-            className="absolute left-0 right-0 top-[15px] hidden h-px origin-left bg-gradient-to-r from-gold-light via-brand-steel to-gold-deep lg:block"
+            className="absolute left-0 right-0 top-[15px] hidden h-px origin-left rtl:origin-right bg-gradient-to-r from-gold-light via-brand-steel to-gold-deep lg:block"
           />
 
           {processSteps.map((step, index) => (
@@ -90,7 +92,7 @@ export default function Process() {
               <span
                 data-node
                 aria-hidden="true"
-                className="absolute -left-10 top-6 flex h-8 w-8 items-center justify-center rounded-full border border-gold/70 bg-navy font-display text-xs font-bold text-gold-light shadow-glow lg:-top-14 lg:left-0"
+                className="absolute -start-10 top-6 flex h-8 w-8 items-center justify-center rounded-full border border-gold/70 bg-navy font-display text-xs font-bold text-gold-light shadow-glow lg:-top-14 lg:start-0"
               >
                 {index + 1}
               </span>
@@ -105,8 +107,8 @@ export default function Process() {
                       0{index + 1}
                     </span>
                   </div>
-                  <h3 className="mt-6 text-xl font-semibold tracking-wide">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-brand-steel">{step.text}</p>
+                  <h3 className="mt-6 text-xl font-semibold tracking-wide">{t(step.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-steel">{t(step.text)}</p>
                 </article>
               </div>
             </li>

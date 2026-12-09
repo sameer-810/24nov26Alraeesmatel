@@ -1,5 +1,6 @@
 import { Mail, MapPin, Navigation, Phone } from 'lucide-react';
 import { company, phoneHref } from '@/data/site';
+import { getT } from '@/lib/i18n-server';
 import ContactForm from './ContactForm';
 import SectionHeading from './ui/SectionHeading';
 
@@ -18,33 +19,34 @@ function InfoCard({ icon: Icon, title, children }) {
 }
 
 export default function Contact() {
+  const t = getT();
   return (
     <section id="contact" className="bg-brushed-dark relative overflow-hidden py-20 text-white sm:py-28">
-      <div aria-hidden="true" className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute -end-32 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
       <div className="container-page relative">
         <SectionHeading
           tone="dark"
-          eyebrow="Contact"
-          title="Let's build your kitchen"
-          highlight="your kitchen"
-          intro="Send us your drawings, photos or measurements and we will come back with a design and a quotation. Or visit the workshop in Ras Al Khor."
+          eyebrow={t('Contact')}
+          title={t("Let's build your kitchen")}
+          highlight={t('your kitchen')}
+          intro={t('Send us your drawings, photos or measurements and we will come back with a design and a quotation. Or visit the workshop in Ras Al Khor.')}
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.25fr]">
           <div className="flex flex-col gap-4">
-            <InfoCard icon={MapPin} title="Factory">
-              <p>{company.address}</p>
+            <InfoCard icon={MapPin} title={t('Factory')}>
+              <p>{t(company.address)}</p>
             </InfoCard>
-            <InfoCard icon={Phone} title="Phone">
+            <InfoCard icon={Phone} title={t('Phone')}>
               {company.phones.map((phone) => (
                 <p key={phone}>
-                  <a href={phoneHref(phone)} className="hover:text-gold-light">
+                  <a href={phoneHref(phone)} dir="ltr" className="hover:text-gold-light">
                     {phone}
                   </a>
                 </p>
               ))}
             </InfoCard>
-            <InfoCard icon={Mail} title="Email">
+            <InfoCard icon={Mail} title={t('Email')}>
               {company.emails.map((email) => (
                 <p key={email} className="truncate">
                   <a href={`mailto:${email}`} className="hover:text-gold-light">
@@ -56,7 +58,7 @@ export default function Contact() {
 
             <div className="relative min-h-[260px] flex-1 overflow-hidden rounded-2xl border border-gold/40 shadow-deep">
               <iframe
-                title={`Map showing ${company.name} in Ras Al Khor, Dubai`}
+                title={t('Map showing {name} in Ras Al Khor, Dubai', { name: company.name })}
                 src={company.mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -66,9 +68,9 @@ export default function Contact() {
                 href={company.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-gold-sheen px-4 py-2 font-display text-xs font-semibold text-navy shadow-lg transition-shadow hover:shadow-glow"
+                className="absolute bottom-3 start-3 inline-flex items-center gap-2 rounded-full bg-gold-sheen px-4 py-2 font-display text-xs font-semibold text-navy shadow-lg transition-shadow hover:shadow-glow"
               >
-                <Navigation aria-hidden="true" className="h-3.5 w-3.5" /> Get directions
+                <Navigation aria-hidden="true" className="h-3.5 w-3.5" /> {t('Get directions')}
               </a>
             </div>
           </div>

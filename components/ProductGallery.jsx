@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useI18n } from './LanguageProvider';
 import SafeImage from './ui/SafeImage';
 
 // Main photo with thumbnails for one product. Used in the product dialog and on product pages.
 export default function ProductGallery({ product, priority = false }) {
   const [index, setIndex] = useState(0);
+  const { t } = useI18n();
   return (
     <div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-neutral-200 bg-white">
@@ -21,7 +23,7 @@ export default function ProductGallery({ product, priority = false }) {
           >
             <SafeImage
               src={product.gallery[index]}
-              alt={`${product.name}, photo ${index + 1} of ${product.gallery.length}`}
+              alt={t('{name}, photo {number} of {total}', { name: t(product.name), number: index + 1, total: product.gallery.length })}
               fill
               priority={priority && index === 0}
               sizes="(min-width: 768px) 480px, 90vw"
@@ -36,7 +38,7 @@ export default function ProductGallery({ product, priority = false }) {
             <button
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`Show photo ${i + 1}`}
+              aria-label={t('Show photo {number}', { number: i + 1 })}
               aria-current={i === index}
               className={`relative block aspect-square w-full overflow-hidden rounded-xl border-2 bg-white transition-colors ${
                 i === index ? 'border-gold' : 'border-slate-200 hover:border-gold-light'

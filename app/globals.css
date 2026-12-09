@@ -42,6 +42,18 @@
   section[id] {
     scroll-margin-top: 5rem;
   }
+
+  /* Arabic: one Arabic typeface for body, display and heading text */
+  html[lang='ar'] {
+    --font-inter: var(--font-arabic);
+    --font-poppins: var(--font-arabic);
+    --font-playfair: var(--font-arabic);
+  }
+
+  /* Letter-spacing breaks the joins between Arabic letters */
+  [dir='rtl'] * {
+    letter-spacing: normal !important;
+  }
 }
 
 @layer components {

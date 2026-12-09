@@ -4,11 +4,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { testimonials, testimonialsAreSamples } from '@/data/content';
+import { useI18n } from './LanguageProvider';
 import SectionHeading from './ui/SectionHeading';
 
 const INTERVAL = 6000;
 
 export default function Testimonials() {
+  const { t } = useI18n();
   const [[index, direction], setSlide] = useState([0, 1]);
   const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -31,7 +33,7 @@ export default function Testimonials() {
     <section id="testimonials" className="relative overflow-hidden bg-ivory py-20 sm:py-28">
       <div aria-hidden="true" className="absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-gold/15 blur-3xl" />
       <div className="container-page relative">
-        <SectionHeading align="center" eyebrow="Testimonials" title="What our clients say" highlight="clients" />
+        <SectionHeading align="center" eyebrow={t('Testimonials')} title={t('What our clients say')} highlight={t('clients')} />
         {testimonialsAreSamples && process.env.NODE_ENV !== 'production' && (
           <p className="mx-auto mt-3 max-w-md rounded-lg bg-amber-50 px-3 py-2 text-center text-xs text-amber-800">
             Development note: these are sample testimonials. Replace them in data/content.js with real client quotes.
@@ -46,7 +48,7 @@ export default function Testimonials() {
           onBlur={() => setPaused(false)}
         >
           <div className="border-metal relative min-h-[300px] overflow-hidden rounded-3xl p-8 shadow-card ring-1 ring-gold/30 sm:min-h-[260px] sm:p-12">
-            <Quote aria-hidden="true" className="absolute right-6 top-6 h-16 w-16 text-gold/25" />
+            <Quote aria-hidden="true" className="absolute end-6 top-6 h-16 w-16 text-gold/25" />
             <div aria-live={paused ? 'polite' : 'off'}>
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.figure
@@ -57,14 +59,14 @@ export default function Testimonials() {
                   exit={{ opacity: 0, x: direction * -60 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <blockquote className="pr-10 font-display text-xl sm:pr-14 font-medium leading-relaxed text-navy sm:text-2xl">
-                    &ldquo;{item.quote}&rdquo;
+                  <blockquote className="pe-10 font-display text-xl sm:pe-14 font-medium leading-relaxed text-navy sm:text-2xl">
+                    &ldquo;{t(item.quote)}&rdquo;
                   </blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">
                     <span className="h-px w-10 bg-gold" aria-hidden="true" />
                     <span>
-                      <span className="block font-display font-semibold text-navy">{item.author}</span>
-                      <span className="text-sm text-neutral-500">{item.place}</span>
+                      <span className="block font-display font-semibold text-navy">{t(item.author)}</span>
+                      <span className="text-sm text-neutral-500">{t(item.place)}</span>
                     </span>
                   </figcaption>
                 </motion.figure>
@@ -74,12 +76,12 @@ export default function Testimonials() {
 
           <div className="mt-8 flex items-center justify-between">
             <div className="flex gap-2">
-              {testimonials.map((t, i) => (
+              {testimonials.map((entry, i) => (
                 <button
-                  key={t.quote}
+                  key={entry.quote}
                   type="button"
                   onClick={() => setSlide([i, i > index ? 1 : -1])}
-                  aria-label={`Show testimonial ${i + 1}`}
+                  aria-label={t('Show testimonial {number}', { number: i + 1 })}
                   aria-current={i === index}
                   className="flex h-6 items-center"
                 >
@@ -100,10 +102,10 @@ export default function Testimonials() {
                   key={label}
                   type="button"
                   onClick={() => go(step)}
-                  aria-label={label}
+                  aria-label={t(label)}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 text-navy transition-colors hover:border-gold hover:bg-gold hover:text-navy"
                 >
-                  <Icon aria-hidden="true" className="h-5 w-5" />
+                  <Icon aria-hidden="true" className="h-5 w-5 rtl:-scale-x-100" />
                 </button>
               ))}
             </div>

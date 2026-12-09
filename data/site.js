@@ -57,6 +57,7 @@ export const machines = [
 
 export const images = {
   hero: `${IMAGE_DIR}/hero-kitchen.jpg`,
+  about: `${IMAGE_DIR}/about-laser-cutting.jpg`,
   heroKitchenRange: `${IMAGE_DIR}/hero-kitchen-range.jpg`,
   heroEscalator: `${IMAGE_DIR}/hero-escalator-cladding.jpg`,
   heroLift: `${IMAGE_DIR}/hero-lift-cladding.jpg`,

@@ -6,6 +6,7 @@ import { CheckCircle2, Loader2, MessageCircle, Send } from 'lucide-react';
 import { products } from '@/data/products';
 import { company, phoneHref, whatsappHref } from '@/data/site';
 import { emptyEnquiry, validateEnquiry } from '@/lib/enquiry';
+import { useI18n } from './LanguageProvider';
 
 export const PRODUCT_EVENT = 'enquiry:product';
 const FULL_PROJECT = 'Complete kitchen project';
@@ -16,16 +17,17 @@ const inputClass = (invalid) =>
   }`;
 
 function Field({ id, label, optional, error, children }) {
+  const { t } = useI18n();
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block font-display text-sm font-medium tracking-wide text-navy">
-        {label}
-        {optional && <span className="ml-1 font-normal text-neutral-400">(optional)</span>}
+        {t(label)}
+        {optional && <span className="ms-1 font-normal text-neutral-400">{t('(optional)')}</span>}
       </label>
       {children}
       {error && (
         <p id={`${id}-error`} className="mt-1.5 text-xs font-medium text-brand-red">
-          {error}
+          {t(error)}
         </p>
       )}
     </div>
@@ -33,6 +35,7 @@ function Field({ id, label, optional, error, children }) {
 }
 
 export default function ContactForm() {
+  const { t } = useI18n();
   const [values, setValues] = useState(emptyEnquiry);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
@@ -104,8 +107,8 @@ export default function ContactForm() {
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
           <CheckCircle2 aria-hidden="true" className="h-9 w-9" />
         </span>
-        <h3 className="mt-5 font-luxe text-2xl font-bold text-navy">Enquiry sent</h3>
-        <p className="mt-2 max-w-sm text-neutral-600">{serverMessage}</p>
+        <h3 className="mt-5 font-luxe text-2xl font-bold text-navy">{t('Enquiry sent')}</h3>
+        <p className="mt-2 max-w-sm text-neutral-600">{t(serverMessage)}</p>
         <button
           type="button"
           onClick={() => {
@@ -114,7 +117,7 @@ export default function ContactForm() {
           }}
           className="mt-6 font-display text-sm font-semibold text-brand-blue hover:text-gold-deep"
         >
-          Send another enquiry
+          {t('Send another enquiry')}
         </button>
       </motion.div>
     );
@@ -123,30 +126,30 @@ export default function ContactForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
       <div className="sm:col-span-2">
-        <h3 className="font-luxe text-2xl font-bold tracking-wide text-navy">Request a quotation</h3>
-        <p className="mt-1 text-sm text-neutral-500">Tell us what you need. Fields marked optional can be left empty.</p>
+        <h3 className="font-luxe text-2xl font-bold tracking-wide text-navy">{t('Request a quotation')}</h3>
+        <p className="mt-1 text-sm text-neutral-500">{t('Tell us what you need. Fields marked optional can be left empty.')}</p>
       </div>
 
       <Field id="enquiry-name" label="Your name" error={errors.name}>
-        <input {...fieldProps('name')} type="text" autoComplete="name" placeholder="Full name" />
+        <input {...fieldProps('name')} type="text" autoComplete="name" placeholder={t('Full name')} />
       </Field>
       <Field id="enquiry-company" label="Company" optional error={errors.company}>
-        <input {...fieldProps('company')} type="text" autoComplete="organization" placeholder="Restaurant, hotel, contractor..." />
+        <input {...fieldProps('company')} type="text" autoComplete="organization" placeholder={t('Restaurant, hotel, contractor...')} />
       </Field>
       <Field id="enquiry-phone" label="Phone / WhatsApp" error={errors.phone}>
-        <input {...fieldProps('phone')} type="tel" autoComplete="tel" inputMode="tel" placeholder="+971 5X XXX XXXX" />
+        <input {...fieldProps('phone')} type="tel" dir="ltr" autoComplete="tel" inputMode="tel" placeholder="+971 5X XXX XXXX" />
       </Field>
       <Field id="enquiry-email" label="Email" optional error={errors.email}>
-        <input {...fieldProps('email')} type="email" autoComplete="email" placeholder="you@company.com" />
+        <input {...fieldProps('email')} type="email" dir="ltr" autoComplete="email" placeholder="you@company.com" />
       </Field>
       <div className="sm:col-span-2">
         <Field id="enquiry-product" label="Product" optional error={errors.product}>
           <select {...fieldProps('product')}>
-            <option value="">Choose a product (optional)</option>
-            <option value={FULL_PROJECT}>{FULL_PROJECT}</option>
+            <option value="">{t('Choose a product (optional)')}</option>
+            <option value={FULL_PROJECT}>{t(FULL_PROJECT)}</option>
             {products.map((product) => (
               <option key={product.slug} value={product.name}>
-                {product.name}
+                {t(product.name)}
               </option>
             ))}
           </select>
@@ -157,12 +160,12 @@ export default function ContactForm() {
           <textarea
             {...fieldProps('message')}
             rows={5}
-            placeholder="Sizes, quantities, site location and your target date"
+            placeholder={t('Sizes, quantities, site location and your target date')}
           />
         </Field>
       </div>
 
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="enquiry-website">Website</label>
         <input ref={honeypot} id="enquiry-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
@@ -176,15 +179,15 @@ export default function ContactForm() {
             role="alert"
             className="rounded-xl border border-brand-red/30 bg-red-50 p-4 text-sm text-brand-dark sm:col-span-2"
           >
-            <p className="font-medium text-brand-red">{serverMessage}</p>
+            <p className="font-medium text-brand-red">{t(serverMessage)}</p>
             <p className="mt-1 text-neutral-600">
-              Call{' '}
-              <a href={phoneHref(company.phones[1])} className="font-semibold text-brand-deep underline">
+              {t('Call')}{' '}
+              <a href={phoneHref(company.phones[1])} dir="ltr" className="font-semibold text-brand-deep underline">
                 {company.phones[1]}
               </a>{' '}
-              or{' '}
+              {t('or')}{' '}
               <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-deep underline">
-                message us on WhatsApp
+                {t('message us on WhatsApp')}
               </a>
               .
             </p>
@@ -203,7 +206,7 @@ export default function ContactForm() {
           ) : (
             <Send aria-hidden="true" className="h-4 w-4" />
           )}
-          {status === 'sending' ? 'Sending...' : 'Send enquiry'}
+          {status === 'sending' ? t('Sending...') : t('Send enquiry')}
         </button>
         <a
           href={whatsappHref()}
@@ -211,7 +214,7 @@ export default function ContactForm() {
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 px-6 py-3.5 font-display text-sm font-semibold text-navy transition-colors hover:border-emerald-500 hover:text-emerald-700"
         >
-          <MessageCircle aria-hidden="true" className="h-4 w-4" /> WhatsApp instead
+          <MessageCircle aria-hidden="true" className="h-4 w-4" /> {t('WhatsApp instead')}
         </a>
       </div>
     </form>

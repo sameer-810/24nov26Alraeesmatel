@@ -5,11 +5,13 @@ import Image from 'next/image';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { machines } from '@/data/site';
+import { useI18n } from './LanguageProvider';
 import SectionHeading from './ui/SectionHeading';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function Hex({ machine, style }) {
+  const { t } = useI18n();
   return (
     <li data-hex style={style}>
       <div className="group relative [filter:drop-shadow(0_18px_22px_rgba(2,6,23,0.45))] transition-[transform,filter] duration-300 hover:-translate-y-2 hover:[filter:drop-shadow(0_0_26px_rgba(212,175,55,0.75))]">
@@ -19,7 +21,7 @@ function Hex({ machine, style }) {
               <Image src={machine.image} alt="" fill sizes="200px" className="object-contain" />
             </div>
             <h3 className="mt-2 font-display text-[11px] font-semibold leading-tight text-navy sm:text-sm">
-              {machine.name}
+              {t(machine.name)}
             </h3>
           </div>
         </div>
@@ -30,6 +32,7 @@ function Hex({ machine, style }) {
 
 // Honeycomb of the workshop machines. Desktop rows of 4 + 3 interlock; mobile is a 2-column grid.
 export default function Machinery() {
+  const { t } = useI18n();
   const root = useRef(null);
   const rows = [machines.slice(0, 4), machines.slice(4)];
 
@@ -73,10 +76,10 @@ export default function Machinery() {
         <SectionHeading
           tone="dark"
           align="center"
-          eyebrow="Our machinery"
-          title="An in-house factory with modern equipment"
-          highlight="in-house factory"
-          intro="Laser cutting, shearing, bending, rolling and welding all happen in our own workshop, so quality and timing stay in our hands."
+          eyebrow={t('Our machinery')}
+          title={t('An in-house factory with modern equipment')}
+          highlight={t('in-house factory')}
+          intro={t('Laser cutting, shearing, bending, rolling and welding all happen in our own workshop, so quality and timing stay in our hands.')}
         />
 
         <div data-honeycomb className="mt-14">
