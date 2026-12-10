@@ -36,6 +36,8 @@ const arUi = {
   'Get a Free Quote': 'احصل على عرض سعر مجاني',
   'Stainless steel commercial kitchen by AL RAEES': 'مطبخ تجاري من الستانلس ستيل من تنفيذ AL RAEES',
   '3D model of {name}': 'نموذج ثلاثي الأبعاد لـ {name}',
+  'Stainless steel kitchen counter with sink, cooking range and exhaust hood':
+    'خط مطبخ من الستانلس ستيل مع مغسلة وموقد طهي وشفاط عادم',
 
   // About
   'About us': 'من نحن',

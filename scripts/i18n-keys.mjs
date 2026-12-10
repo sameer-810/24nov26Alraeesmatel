@@ -51,7 +51,7 @@ add(company.address);
 add(company.tagline);
 categories.forEach(add);
 products.forEach((p) => (add(p.name), add(p.description)));
-['Perfection', 'To', 'Durability', 'Complete kitchen project', 'Previous testimonial', 'Next testimonial', 'Your name', 'Company', 'Phone / WhatsApp', 'Email', 'Product', 'Project details'].forEach(add);
+['Perfection', 'To', 'Durability', 'Complete kitchen project', 'Stainless steel kitchen counter with sink, cooking range and exhaust hood', 'Previous testimonial', 'Next testimonial', 'Your name', 'Company', 'Phone / WhatsApp', 'Email', 'Product', 'Project details'].forEach(add);
 ['Fabricated to your measurements and drawings', 'Food-grade SS 304 stainless steel', 'Delivered and installed by our own team'].forEach(add);
 add(`${company.name} | Stainless Steel Kitchen Equipment, Dubai`);
 add(
