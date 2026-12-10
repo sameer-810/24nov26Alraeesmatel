@@ -54,7 +54,7 @@ const HEADLINE = [
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function Hero3D() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const section = useRef(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
@@ -68,7 +68,7 @@ export default function Hero3D() {
       ref={section}
       className="bg-brushed-dark relative isolate flex min-h-[100svh] items-center overflow-hidden pb-10 pt-28 text-white"
     >
-      <Sparks className="absolute inset-0 -z-10" />
+      <Sparks rtl={lang === 'ar'} className="absolute inset-0 -z-10" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy to-transparent" />
 
       <div className="container-page">

@@ -6,8 +6,11 @@ const GRAVITY = 900; // px / s^2
 const MAX_SPARKS = 420;
 
 // Welding-spark particles on a 2D canvas: bursts from an emitter plus slow drifting embers.
-export default function Sparks({ className = '' }) {
+// `rtl` mirrors the desktop emitter so it stays under the 3D scene in the Arabic layout.
+export default function Sparks({ className = '', rtl = false }) {
   const canvasRef = useRef(null);
+  const rtlRef = useRef(rtl);
+  rtlRef.current = rtl;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -27,7 +30,7 @@ export default function Sparks({ className = '' }) {
     let onScreen = true;
 
     const emitter = () =>
-      width >= 1024 ? { x: width * 0.74, y: height * 0.7 } : { x: width * 0.5, y: height * 0.86 };
+      width >= 1024 ? { x: width * (rtlRef.current ? 0.26 : 0.74), y: height * 0.7 } : { x: width * 0.5, y: height * 0.86 };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();

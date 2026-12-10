@@ -108,10 +108,10 @@ export default function Navbar() {
             type="application/pdf"
             aria-label={t('Download brochure (PDF)')}
             title={t('Download brochure (PDF)')}
-            className="btn-glass hidden px-3 py-2.5 sm:inline-flex xl:px-4"
+            className="btn-glass hidden px-3 py-2.5 sm:inline-flex min-[1360px]:px-4"
           >
             <Download aria-hidden="true" className="h-4 w-4 text-gold-light" />
-            <span className="hidden xl:inline">{t('Brochure')}</span>
+            <span className="hidden min-[1360px]:inline">{t('Brochure')}</span>
           </a>
           <MagneticButton href={phoneHref} variant="gold" className="px-4 py-2.5" aria-label={t('Call {phone}', { phone: company.phones[0] })}>
             <Phone aria-hidden="true" className="h-4 w-4" />

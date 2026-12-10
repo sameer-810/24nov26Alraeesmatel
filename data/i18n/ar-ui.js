@@ -35,6 +35,7 @@ const arUi = {
   'Explore Products': 'استكشف المنتجات',
   'Get a Free Quote': 'احصل على عرض سعر مجاني',
   'Stainless steel commercial kitchen by AL RAEES': 'مطبخ تجاري من الستانلس ستيل من تنفيذ AL RAEES',
+  '3D model of {name}': 'نموذج ثلاثي الأبعاد لـ {name}',
 
   // About
   'About us': 'من نحن',
