@@ -37,7 +37,7 @@ export const processSteps = [
   {
     icon: 'Factory',
     title: 'Fabrication',
-    text: 'Cut, bent and welded in our Ras Al Khor workshop on fiber laser, shearing and press brake machines.',
+    text: 'Cut, bent and welded in our Um Ramool workshop on fiber laser, shearing and press brake machines.',
   },
   {
     icon: 'Wrench',
@@ -65,7 +65,7 @@ export const whyUs = [
   {
     icon: 'Factory',
     title: 'In-House Factory',
-    text: 'Design, cutting, bending and welding under one roof in Industrial Area No.1, Ras Al Khor.',
+    text: 'Design, cutting, bending and welding under one roof on 9th Street, Um Ramool.',
   },
   {
     icon: 'Award',
@@ -125,7 +125,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: 'Can you make equipment to custom sizes?',
-    a: 'Yes. Every item is fabricated in our Ras Al Khor workshop to your drawings or our site measurements, so hoods, tables, sinks and counters fit the space exactly.',
+    a: 'Yes. Every item is fabricated in our Um Ramool workshop to your drawings or our site measurements, so hoods, tables, sinks and counters fit the space exactly.',
   },
   {
     q: 'What grade of stainless steel do you use?',
@@ -153,6 +153,6 @@ export const faqs = [
   },
   {
     q: 'Where is your factory?',
-    a: 'Industrial Area No.1, Ras Al Khor, Dubai - UAE. You are welcome to visit the workshop by appointment.',
+    a: '9th Street, Um Ramool, Dubai - U.A.E (opposite Honda Service Center). You are welcome to visit the workshop by appointment.',
   },
 ];

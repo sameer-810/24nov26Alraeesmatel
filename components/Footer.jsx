@@ -110,7 +110,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {company.name}. {t('All rights reserved.')}
           </p>
           <p>
-            {t('Stainless steel fabrication')} &middot; {t('Ras Al Khor, Dubai')} &middot; {company.website}
+            {t('Stainless steel fabrication')} &middot; {t('Um Ramool, Dubai')} &middot; {company.website}
           </p>
         </div>
       </div>

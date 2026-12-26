@@ -18,7 +18,7 @@ export function generateMetadata({ params }) {
   if (!product) return {};
   const t = getT();
   const title = t('{name} - Custom Stainless Steel, Dubai', { name: t(product.name) });
-  const description = `${t(product.description)} ${t('Fabricated to order by {name} in Ras Al Khor, Dubai.', { name: company.name })}`;
+  const description = `${t(product.description)} ${t('Fabricated to order by {name} in Um Ramool, Dubai.', { name: company.name })}`;
   return {
     title,
     description,

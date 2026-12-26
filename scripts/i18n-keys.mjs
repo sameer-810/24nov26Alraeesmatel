@@ -51,11 +51,11 @@ add(company.address);
 add(company.tagline);
 categories.forEach(add);
 products.forEach((p) => (add(p.name), add(p.description)));
-['Perfection', 'To', 'Durability', 'Complete kitchen project', 'Stainless steel kitchen counter with sink, cooking range and exhaust hood', 'Previous testimonial', 'Next testimonial', 'Your name', 'Company', 'Phone / WhatsApp', 'Email', 'Product', 'Project details'].forEach(add);
+['Perfection', 'To', 'Durability', 'Complete kitchen project', 'Complete commercial kitchen', 'Previous testimonial', 'Next testimonial', 'Your name', 'Company', 'Phone / WhatsApp', 'Email', 'Product', 'Project details'].forEach(add);
 ['Fabricated to your measurements and drawings', 'Food-grade SS 304 stainless steel', 'Delivered and installed by our own team'].forEach(add);
 add(`${company.name} | Stainless Steel Kitchen Equipment, Dubai`);
 add(
-  'AL RAEES Metal Utensils Manufacturing LLC is a Dubai based stainless steel and metal fabrication company: commercial kitchen equipment, exhaust hoods, chillers, wall cladding, hand railing and ducting work. Industrial Area No.1, Ras Al Khor, Dubai.',
+  'AL RAEES Metal Utensils Manufacturing LLC is a Dubai based stainless steel and metal fabrication company: commercial kitchen equipment, exhaust hoods, chillers, wall cladding, hand railing and ducting work. 9th Street, Um Ramool, Dubai.',
 );
 
 const missing = [...keys].filter((key) => !ar[key]);

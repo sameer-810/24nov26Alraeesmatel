@@ -29,7 +29,7 @@ export default function Contact() {
           eyebrow={t('Contact')}
           title={t("Let's build your kitchen")}
           highlight={t('your kitchen')}
-          intro={t('Send us your drawings, photos or measurements and we will come back with a design and a quotation. Or visit the workshop in Ras Al Khor.')}
+          intro={t('Send us your drawings, photos or measurements and we will come back with a design and a quotation. Or visit the workshop in Um Ramool.')}
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.25fr]">
@@ -58,7 +58,7 @@ export default function Contact() {
 
             <div className="relative min-h-[260px] flex-1 overflow-hidden rounded-2xl border border-gold/40 shadow-deep">
               <iframe
-                title={t('Map showing {name} in Ras Al Khor, Dubai', { name: company.name })}
+                title={t('Map showing {name} in Um Ramool, Dubai', { name: company.name })}
                 src={company.mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

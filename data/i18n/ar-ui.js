@@ -36,8 +36,7 @@ const arUi = {
   'Get a Free Quote': 'احصل على عرض سعر مجاني',
   'Stainless steel commercial kitchen by AL RAEES': 'مطبخ تجاري من الستانلس ستيل من تنفيذ AL RAEES',
   '3D model of {name}': 'نموذج ثلاثي الأبعاد لـ {name}',
-  'Stainless steel kitchen counter with sink, cooking range and exhaust hood':
-    'خط مطبخ من الستانلس ستيل مع مغسلة وموقد طهي وشفاط عادم',
+  'Complete commercial kitchen': 'مطبخ تجاري متكامل',
 
   // About
   'About us': 'من نحن',
@@ -108,12 +107,12 @@ const arUi = {
   // Contact
   "Let's build your kitchen": 'لنبنِ مطبخك معاً',
   'your kitchen': 'مطبخك',
-  'Send us your drawings, photos or measurements and we will come back with a design and a quotation. Or visit the workshop in Ras Al Khor.':
-    'أرسل لنا المخططات أو الصور أو المقاسات وسنعود إليك بتصميم وعرض سعر. أو تفضّل بزيارة ورشتنا في رأس الخور.',
+  'Send us your drawings, photos or measurements and we will come back with a design and a quotation. Or visit the workshop in Um Ramool.':
+    'أرسل لنا المخططات أو الصور أو المقاسات وسنعود إليك بتصميم وعرض سعر. أو تفضّل بزيارة ورشتنا في أم رمول.',
   Factory: 'المصنع',
   Phone: 'الهاتف',
   Email: 'البريد الإلكتروني',
-  'Map showing {name} in Ras Al Khor, Dubai': 'خريطة توضح موقع {name} في رأس الخور، دبي',
+  'Map showing {name} in Um Ramool, Dubai': 'خريطة توضح موقع {name} في أم رمول، دبي',
   'Get directions': 'احصل على الاتجاهات',
   'Request a quotation': 'اطلب عرض سعر',
   'Tell us what you need. Fields marked optional can be left empty.':
@@ -143,12 +142,12 @@ const arUi = {
   'All {count} products →': 'جميع المنتجات ({count}) ←',
   'All rights reserved.': 'جميع الحقوق محفوظة.',
   'Stainless steel fabrication': 'تصنيع الستانلس ستيل',
-  'Ras Al Khor, Dubai': 'رأس الخور، دبي',
+  'Um Ramool, Dubai': 'أم رمول، دبي',
 
   // Product page
   Breadcrumb: 'مسار التنقل',
   '{name} - Custom Stainless Steel, Dubai': '{name} - ستانلس ستيل حسب الطلب، دبي',
-  'Fabricated to order by {name} in Ras Al Khor, Dubai.': 'تصنيع حسب الطلب لدى {name} في رأس الخور، دبي.',
+  'Fabricated to order by {name} in Um Ramool, Dubai.': 'تصنيع حسب الطلب لدى {name} في أم رمول، دبي.',
   'Fabricated to your measurements and drawings': 'تصنيع وفق مقاساتك ومخططاتك',
   'Food-grade SS 304 stainless steel': 'ستانلس ستيل SS 304 مخصص للاستخدام الغذائي',
   'Delivered and installed by our own team': 'التوصيل والتركيب بواسطة فريقنا',

@@ -1,10 +1,12 @@
 'use client';
 
-import { Component, useRef } from 'react';
+import { Component, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Phone } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { heroBadges, heroEyebrow, stats } from '@/data/content';
 import { company, images } from '@/data/site';
 import { useI18n } from './LanguageProvider';
@@ -20,6 +22,8 @@ function SceneGlow() {
     </div>
   );
 }
+
+gsap.registerPlugin(ScrollTrigger);
 
 const KitchenScene = dynamic(() => import('./three/KitchenScene'), { ssr: false, loading: SceneGlow });
 
@@ -56,6 +60,29 @@ const EASE = [0.22, 1, 0.36, 1];
 export default function Hero3D() {
   const { lang, t } = useI18n();
   const section = useRef(null);
+  // Scroll progress through the pinned hero (0..1), read by the 3D scene each frame.
+  const pinScroll = useRef({ progress: 0 });
+
+  // Pin the hero for one viewport of scrolling so the kitchen's exploded view plays in place.
+  // A hero taller than the viewport (mobile) pins once its bottom is reached, keeping the scene visible.
+  useEffect(() => {
+    const element = section.current;
+    if (!element) return undefined;
+    const context = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: element,
+        start: () => (element.offsetHeight > window.innerHeight ? 'bottom bottom' : 'top top'),
+        end: () => `+=${window.innerHeight}`,
+        pin: true,
+        refreshPriority: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          pinScroll.current.progress = self.progress;
+        },
+      });
+    });
+    return () => context.revert();
+  }, []);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
   const textY = useTransform(scrollYProgress, [0, 1], [0, 120]);
@@ -137,7 +164,7 @@ export default function Hero3D() {
           <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-brand-blue/20 blur-3xl" />
           <div aria-hidden="true" className="absolute inset-[30%] rounded-full bg-gold/10 blur-3xl" />
           <SceneBoundary alt={t('Stainless steel commercial kitchen by AL RAEES')}>
-            <KitchenScene animate={!reduceMotion} />
+            <KitchenScene animate={!reduceMotion} scroll={pinScroll} />
           </SceneBoundary>
 
           {heroBadges.map((badge, index) => (

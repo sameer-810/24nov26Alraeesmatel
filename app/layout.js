@@ -33,7 +33,7 @@ const cairo = Cairo({
 });
 
 const description =
-  'AL RAEES Metal Utensils Manufacturing LLC is a Dubai based stainless steel and metal fabrication company: commercial kitchen equipment, exhaust hoods, chillers, wall cladding, hand railing and ducting work. Industrial Area No.1, Ras Al Khor, Dubai.';
+  'AL RAEES Metal Utensils Manufacturing LLC is a Dubai based stainless steel and metal fabrication company: commercial kitchen equipment, exhaust hoods, chillers, wall cladding, hand railing and ducting work. 9th Street, Um Ramool, Dubai.';
 
 const baseMetadata = {
   metadataBase: new URL(company.url),
@@ -52,7 +52,7 @@ const baseMetadata = {
     'wall cladding',
     'hand railing',
     'ducting work',
-    'Ras Al Khor',
+    'Um Ramool',
     'AL RAEES Metal',
   ],
   alternates: { canonical: '/' },
@@ -107,12 +107,11 @@ const organizationJsonLd = {
   email: company.emails,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Industrial Area No.1, Ras Al Khor',
+    streetAddress: '9th Street, Um Ramool (opposite Honda Service Center)',
     addressLocality: 'Dubai',
     addressRegion: 'Dubai',
     addressCountry: 'AE',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: company.geo.latitude, longitude: company.geo.longitude },
   hasMap: company.mapUrl,
   areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
   knowsAbout: products.map((product) => product.name),

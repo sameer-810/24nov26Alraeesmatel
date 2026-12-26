@@ -6,7 +6,7 @@ export const company = {
   name: 'AL RAEES Metal Utensils Manufacturing LLC',
   shortName: 'AL RAEES',
   tagline: 'Perfection To Durability',
-  address: 'Industrial Area No.1, Ras Al Khor, Dubai - UAE',
+  address: '9th Street, Um Ramool, Dubai - U.A.E (opposite Honda Service Center)',
   phones: ['+971 4 547 1982', '+971 50 585 3835', '+971 52 613 2716'],
   emails: ['alraees2021@gmail.com', 'info@alraeesmetal.com'],
   website: 'www.alraeesmetal.com',
@@ -16,10 +16,9 @@ export const company = {
   logo: `${IMAGE_DIR}/logo.jpg`,
   // Assumed to be on WhatsApp (UAE mobile). Change here if the owner uses another number.
   whatsapp: '971505853835',
-  // From the "Scan for location" QR code on the brochure's back page.
-  geo: { latitude: 25.1707999, longitude: 55.3353249 },
-  mapUrl: 'https://goo.gl/maps/pZiBZW2ULsKjPk2X7',
-  mapEmbedUrl: 'https://maps.google.com/maps?q=25.1707999,55.3353249&z=15&output=embed',
+  // Located by the landmark in the address. Replace with an exact pin link when the owner shares one.
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Honda+Service+Center+Umm+Ramool+Dubai',
+  mapEmbedUrl: 'https://maps.google.com/maps?q=Honda%20Service%20Center%2C%20Umm%20Ramool%2C%20Dubai&z=15&output=embed',
 };
 
 export const phoneHref = (phone) => `tel:${phone.replace(/[^\d+]/g, '')}`;
@@ -28,7 +27,7 @@ export const whatsappHref = (text = 'Hello AL RAEES, I would like a quotation.')
   `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const about = [
-  'AL RAEES Metal Manufacturing LLC is a Dubai based stainless steel and metal fabrication company that provides a broad spectrum of kitchen products to the restaurant and construction industry, located in Industrial Area No.1, Ras Al Khor, Dubai - UAE.',
+  'AL RAEES Metal Manufacturing LLC is a Dubai based stainless steel and metal fabrication company that provides a broad spectrum of kitchen products to the restaurant and construction industry, located on 9th Street, Um Ramool, Dubai - U.A.E (opposite Honda Service Center).',
   'We are a customer oriented organization, maintaining exceptionally high quality standards, so that clients enjoy the benefits of unique and innovative design solutions that add value to their products and endeavors, besides cost saving.',
   'The company is backed by well qualified, highly experienced and dedicated staff, not to mention its unique creative design, good workmanship and impeccable record.',
   'Al Raees Metal offers contract services for designing, fabrication and installation of kitchens, staircase handrails, column cladding, architectural stainless steel and metal works, stainless steel and aluminum cladding, chiller manufacturing and maintenance. All products are designed and made to the same uncompromising high quality, both in terms of material used and workmanship.',

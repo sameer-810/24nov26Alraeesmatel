@@ -1,6 +1,7 @@
 // All 21 product categories from the AL RAEES brochure, in brochure order.
-// Every image is cut from the brochure PDF by `npm run extract`
-// (see scripts/crop-map.json), so no external image fallbacks are needed.
+// The first photos of each product are cut from the brochure PDF by `npm run extract`
+// (see scripts/crop-map.json); higher-numbered photos were supplied by the owner and
+// added by hand, so `photos` counts both.
 
 const IMAGE_DIR = '/images/extracted';
 
@@ -57,7 +58,7 @@ const catalogue = [
     name: 'Wall Shelf & Wall Cabinet',
     category: 'Storage & Handling',
     page: 3,
-    photos: 5,
+    photos: 14,
     description:
       'Solid and slatted wall shelves and wall-hung cabinets with sliding or hinged doors that keep storage off the worktop.',
   },
@@ -66,7 +67,7 @@ const catalogue = [
     name: 'Cooking Range',
     category: 'Cooking Equipment',
     page: 4,
-    photos: 4,
+    photos: 11,
     description:
       'Heavy-duty gas cooking ranges in two, three and four burner layouts, including Chinese ranges, on stainless steel frames with under shelves.',
   },
@@ -84,7 +85,7 @@ const catalogue = [
     name: 'Shawarma, Tandoor & Griller',
     category: 'Cooking Equipment',
     page: 4,
-    photos: 5,
+    photos: 6,
     description:
       'Shawarma machines, stainless steel clad tandoors and rotisserie chicken grillers for restaurants and cafeterias.',
   },
@@ -93,7 +94,7 @@ const catalogue = [
     name: 'Upright Shelves & Upright Cabinets',
     category: 'Storage & Handling',
     page: 4,
-    photos: 4,
+    photos: 8,
     description:
       'Tall storage cabinets with sliding or hinged doors and four-tier solid or slatted shelving racks for dry stores and cold rooms.',
   },
@@ -102,7 +103,7 @@ const catalogue = [
     name: 'Bain Marie (Hot Food Storage)',
     category: 'Food Service',
     page: 5,
-    photos: 4,
+    photos: 5,
     description:
       'Hot food holding counters with gastronorm wells, in table-top, cabinet-base and overhead-lamp models for service lines and buffets.',
   },
